@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:minWidth="25px"
+    android:minHeight="25px"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    style="iBotTitle"
+    android:id="@+id/loopView">
+    <LinearLayout
+        android:orientation="horizontal"
+        android:minWidth="25px"
+        android:minHeight="25px"
+        android:paddingBottom="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/linearLayout4">
+
+        <TextView
+            android:text="Loop"
+            android:textAppearance="@style/TextAppearance.Large"
+            android:layout_gravity="center"
+            android:gravity="center_vertical|left"
+            android:layout_weight="1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/TLoopTitle"
+            style="iBotTitle" />
+
+        <Switch
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"            
+            android:paddingRight="10dp"
+            android:gravity="center_vertical|right"
+            android:id="@+id/TLoopSwitch"/>
+
+    </LinearLayout>
+  
+    <include
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        layout="@layout/callout"/>
+
+     <LinearLayout
+        android:orientation="horizontal"
+        android:minWidth="25px"
+        android:minHeight="25px"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="10dp"       
+        android:id="@+id/TLoopSuspend">
+        <TextView
+            android:textAppearance="@style/TextAppearance.Large"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:id="@+id/TLoopSuspendTitle"
+            android:text="Suspend Loop"
+            android:gravity="center_vertical|left"
+            android:layout_gravity="left"
+            android:layout_weight="1"
+            style="iBotTitle"
+            android:textAlignment="viewStart" />
+
+        <EditText
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:id="@+id/TLoopSuspendTextinput"
+            android:layout_gravity="center"
+            android:layout_weight="1"
+            android:hint="mins"
+            android:inputType="numberDecimal"
+            android:imeOptions="actionDone"
+            android:background="@drawable/Input"
+            style="@style/iBotTextinput"/>
+
+        <Button
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:id="@+id/TLoopSuspendButton"
+            android:text="Apply"
+            android:layout_gravity="center"
+            android:layout_weight="0"
+            style="@style/iBotButton"/>
+    </LinearLayout>
+</LinearLayout>
+

@@ -1,0 +1,196 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:minHeight="100dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+        android:descendantFocusability="beforeDescendants"
+    android:focusable="true"
+    android:focusableInTouchMode="true">
+
+
+    <TableLayout
+        android:orientation="vertical"
+        android:layout_margin="15dp"
+        android:paddingBottom="15dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+
+        <TableRow
+            android:minWidth="25px"
+            android:minHeight="40dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:layout_marginTop="10dp"
+            android:gravity="center">
+
+               <!--android:layout_weight="1"-->
+            <TextView
+                android:text="Alerts on low"
+                android:textAppearance="@style/TextAppearance.Medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"            
+                android:textColor="@android:color/black"/>
+
+            <EditText
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:id="@+id/lowAlertThreshold"
+                android:layout_gravity="center_vertical"
+                android:minWidth="50dp"
+                android:textAlignment="center"
+                android:layout_marginRight="20dp"
+                android:hint=""
+                android:gravity="center_horizontal"
+                android:inputType="numberDecimal"
+                android:imeOptions="actionDone"/>
+
+            <Switch
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:id="@+id/lowAlertCheckbox"/>
+
+
+
+        </TableRow>
+
+
+        <TableRow
+            android:orientation="horizontal"
+            android:minWidth="25px"
+            android:minHeight="40dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:layout_marginTop="10dp"
+            android:id="@+id/linearLayout1"
+            android:gravity="center">
+
+
+              <!--android:layout_weight="1"-->
+            <TextView
+                android:text="Warning low"
+                android:layout_gravity="center_vertical"
+                android:textAppearance="@style/TextAppearance.Medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="80dp"
+              
+                android:textColor="@android:color/black" />
+
+            <EditText
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:id="@+id/lowWarningThreshold"
+                android:hint=""
+                android:inputType="numberDecimal"
+                android:imeOptions="actionDone"
+                android:layout_gravity="center_vertical"
+                android:minWidth="50dp"
+                android:textAlignment="center"
+                android:layout_marginRight="20dp"
+                android:gravity="center_horizontal"/>
+
+            <Switch
+                android:layout_gravity="center_vertical"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/lowWarningCheckbox"/>
+
+
+        </TableRow>
+
+        <TableRow
+            android:orientation="horizontal"
+            android:minWidth="25px"
+            android:minHeight="40dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:layout_marginTop="10dp"
+            android:gravity="center">
+
+              <!--android:layout_weight="1"-->
+            <TextView
+                android:text="Warning on high"
+                android:textAppearance="@style/TextAppearance.Medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                              android:layout_gravity="center_vertical"
+                android:textColor="@android:color/black" />
+            <EditText
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:id="@+id/highWarningThreshold"
+                android:hint=""
+                android:minWidth="50dp"
+                android:textAlignment="center"
+                android:layout_marginRight="20dp"
+                android:inputType="numberDecimal"
+                android:imeOptions="actionDone"
+                android:layout_gravity="center_vertical"
+                android:gravity="center_horizontal"/>
+
+            <Switch
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:id="@+id/highWarningCheckbox"/>
+
+
+        </TableRow>
+
+        <TableRow
+            android:orientation="horizontal"
+            android:minWidth="25px"
+            android:minHeight="40dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:layout_marginTop="10dp"
+            android:gravity="center">
+
+              <!--android:layout_weight="1"-->
+            <TextView
+                android:text="Alerts on high"
+                android:textAppearance="@style/TextAppearance.Medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+              
+                android:layout_gravity="center_vertical"
+                android:textColor="@android:color/black" />
+
+            <EditText
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:id="@+id/highAlertThreshold"
+                android:hint=""
+                android:inputType="numberDecimal"
+                android:imeOptions="actionDone"
+                android:layout_gravity="center_vertical"
+                android:minWidth="50dp"
+                android:textAlignment="center"
+                android:layout_marginRight="20dp"
+                android:gravity="center_horizontal" />
+            <Switch
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:id="@+id/highAlertCheckbox"/>
+
+
+        </TableRow>
+
+
+    </TableLayout>
+
+    <include
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        layout="@layout/callout"
+        android:id="@+id/DialogFeedback" />
+</LinearLayout>

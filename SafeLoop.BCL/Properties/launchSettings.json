@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "BCL": {
+      "commandName": "Project",
+      "nativeDebugging": true
+    }
+  }
+}

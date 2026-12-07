@@ -1,0 +1,134 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>27.0</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>SafeLoop.Droid</RootNamespace>
+    <AssemblyName>safeloop</AssemblyName>
+    <ApplicationId>org.safeloop.app</ApplicationId>
+    <ApplicationVersion>12</ApplicationVersion>
+    <ApplicationDisplayVersion>1.2</ApplicationDisplayVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AndroidManifest>Properties\AndroidManifest.xml</AndroidManifest>
+    <AndroidEnableMultiDex>true</AndroidEnableMultiDex>
+    <_DisableParallelAot>true</_DisableParallelAot>
+    <Configurations>Debug;Release;UAT</Configurations>
+    <NoWarn>NU1605;CS0618;CS0108;CS0414;CS0168;CS0169;CS0219;CS4014</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|AnyCPU'">
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <EmbedAssembliesIntoApk>True</EmbedAssembliesIntoApk>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|AnyCPU'">
+    <DefineConstants>TRACE;RELEASE</DefineConstants>
+    <Optimize>true</Optimize>
+    <EmbedAssembliesIntoApk>True</EmbedAssembliesIntoApk>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'UAT|AnyCPU'">
+    <DefineConstants>TRACE;DEBUG;UAT</DefineConstants>
+    <EmbedAssembliesIntoApk>True</EmbedAssembliesIntoApk>
+    <AndroidEnableMarshalMethods>false</AndroidEnableMarshalMethods>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Exclude orphaned / legacy .cs files not part of the active project -->
+    <Compile Remove="basalDialog.cs" />
+    <Compile Remove="ConfirmationDialog.cs" />
+    <Compile Remove="CorrectionDialog.cs" />
+    <Compile Remove="deferredTreatmentDialog.cs" />
+    <Compile Remove="Dialog.cs" />
+    <Compile Remove="eBolusDialog.cs" />
+    <Compile Remove="ErrorDialog.cs" />
+    <Compile Remove="HypoDialog.cs" />
+    <Compile Remove="InstructionsDialog.cs" />
+    <Compile Remove="MainApplication.cs" />
+    <Compile Remove="MealDialog.cs" />
+    <Compile Remove="PermissionRequest.cs" />
+    <Compile Remove="profileDialog.cs" />
+    <Compile Remove="PumpStatusDialog.cs" />
+    <Compile Remove="targetDialog.cs" />
+    <Compile Remove="TeacherMealDialog.cs" />
+    <Compile Remove="BackgroundService\RefreshServiceBinder.cs" />
+    <Compile Remove="BackgroundService\Tools.cs" />
+    <Compile Remove="BackgroundService\Deprecated\**" />
+    <Compile Remove="CorrectionFragment\**" />
+    <Compile Remove="Legacy\**" />
+    <Compile Include="Legacy\ProfileHandler.cs" />
+    <Compile Remove="Modules\fs-Compat.cs" />
+    <Compile Remove="Repository\**" />
+    <Compile Remove="Resources\Resource.designer.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Exclude duplicate / uncompiled resources -->
+    <AndroidResource Remove="Resources\drawable\drawable\**" />
+    <AndroidResource Remove="Resources\drawable\drawable-hdpi\**" />
+    <AndroidResource Remove="Resources\drawable\drawable-ldpi\**" />
+    <AndroidResource Remove="Resources\drawable\drawable-mdpi\**" />
+    <AndroidResource Remove="Resources\drawable\drawable-xhdpi\**" />
+    <AndroidResource Remove="Resources\drawable\drawable-xxhdpi\**" />
+    <AndroidResource Remove="Resources\drawable\drawable-xxxhdpi\**" />
+    <AndroidResource Remove="Resources\drawable\baseline_*.xml" />
+    <AndroidResource Remove="Resources\drawable-ldpi\splash_logo.png" />
+    <AndroidResource Remove="Resources\mipmap-anydpi-v26\icon.xml" />
+    <AndroidResource Remove="Resources\layout\aboutDialog.xml" />
+    <AndroidResource Remove="Resources\layout\AlarmSettingsDialog.xml" />
+    <AndroidResource Remove="Resources\layout\analyticsPreview.xml" />
+    <AndroidResource Remove="Resources\layout\bgChart.xml" />
+    <AndroidResource Remove="Resources\layout\bgHeader.xml" />
+    <AndroidResource Remove="Resources\layout\bolusDialog.xml" />
+    <AndroidResource Remove="Resources\layout\DashboardFragment.xml" />
+    <AndroidResource Remove="Resources\layout\disclaimerForm.xml" />
+    <AndroidResource Remove="Resources\layout\disclaimerFragment.xml" />
+    <AndroidResource Remove="Resources\layout\EventFragment.xml" />
+    <AndroidResource Remove="Resources\layout\instructionDialogForm.xml" />
+    <AndroidResource Remove="Resources\layout\loginForm.xml" />
+    <AndroidResource Remove="Resources\layout\mealDialog.xml" />
+    <AndroidResource Remove="Resources\layout\openAPSData.xml" />
+    <AndroidResource Remove="Resources\layout\ProfileHeader.xml" />
+    <AndroidResource Remove="Resources\layout\SettingsFragment.xml" />
+    <AndroidResource Remove="Resources\layout\SetupForm.xml" />
+    <AndroidResource Remove="Resources\layout\TreatmentFragment.xml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <GoogleServicesJson Include="google-UAT.json" Condition="'$(Configuration)' == 'UAT'" />
+    <GoogleServicesJson Include="google-services.json" Condition="'$(Configuration)' != 'UAT'" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="OxyPlot.Core" Version="2.0.0" />
+    <PackageReference Include="RestSharp" Version="114.1.0" />
+    <PackageReference Include="sqlite-net-pcl" Version="1.9.172" />
+    <PackageReference Include="SQLitePCLRaw.bundle_green" Version="2.1.11" />
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3.android" Version="2.1.14" />
+    <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="2.1.14" ExcludeAssets="native;runtime" />
+    <PackageReference Include="Xamarin.AndroidX.AppCompat" Version="1.7.1.1" />
+    <PackageReference Include="Xamarin.AndroidX.AppCompat.AppCompatResources" Version="1.7.1.1" />
+    <PackageReference Include="Xamarin.AndroidX.Core" Version="1.16.0.3" />
+    <PackageReference Include="Xamarin.AndroidX.Lifecycle.Common" Version="2.8.7.3" />
+    <PackageReference Include="Xamarin.AndroidX.Lifecycle.LiveData" Version="2.8.7.3" />
+    <PackageReference Include="Xamarin.AndroidX.Lifecycle.LiveData.Core" Version="2.8.7.3" />
+    <PackageReference Include="Xamarin.AndroidX.Lifecycle.Runtime" Version="2.8.7.3" />
+    <PackageReference Include="Xamarin.AndroidX.RecyclerView" Version="1.4.0.3" />
+    <PackageReference Include="Xamarin.AndroidX.SwipeRefreshLayout" Version="1.1.0.29" />
+    <PackageReference Include="Xamarin.Firebase.Messaging" Version="124.1.1.1" />
+    <PackageReference Include="Xamarin.Google.Android.Material" Version="1.12.0.5" />
+    <PackageReference Include="Xamarin.GooglePlayServices.Base" Version="118.5.0.3" />
+    <PackageReference Include="Xamarin.GooglePlayServices.Basement" Version="118.4.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Safeloop.Common\Safeloop.Common.csproj" />
+    <ProjectReference Include="..\SafeLoop.Loop\SafeLoop.Loop.csproj" />
+    <ProjectReference Include="..\SafeLoop.BCL\SafeLoop.BCL.csproj" />
+  </ItemGroup>
+
+</Project>

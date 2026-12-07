@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+  <!--
+  <item
+     android:id="@+id/menuNightscout"
+     android:showAsAction="ifRoom"
+     android:title="@string/title_nightscout" />
+     -->
+
+
+  <group
+    android:id="@+id/optionGroup">
+    <item
+      
+         android:id="@+id/menuSettings"
+         android:showAsAction="ifRoom"
+         android:title="@string/title_settings" />
+
+    <item
+      android:id="@+id/menuCare"
+      android:showAsAction="ifRoom"
+      android:title="@string/title_pump_settings" />
+    <item
+     android:id="@+id/menuLogs"
+     android:showAsAction="ifRoom"
+     android:title="@string/title_logs" />
+
+    <item
+    android:id="@+id/menuAbout"
+    android:showAsAction="ifRoom"
+    android:title="@string/title_about" />
+
+    <item
+     android:id="@+id/menuLogout"
+     android:showAsAction="ifRoom"
+     android:title="@string/title_logout" />
+    <!--
+  <item
+    android:id="@+id/menuSwitchModeTeacher"
+    android:showAsAction="ifRoom"
+    android:title="@string/title_switchModeTeacher" />
+
+  <item android:id="@+id/menuMaster" android:checked="false"  android:icon="@drawable/dashboard" android:title="@string/title_master" />
+-->
+
+  </group>
+</menu>

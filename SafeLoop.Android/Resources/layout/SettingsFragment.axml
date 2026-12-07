@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="15dp"
+        android:paddingBottom="30dp"
+        android:id="@+id/settingsData">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="?android:attr/textAppearanceMedium"
+            style="@style/iBotTitle"
+            android:layout_margin="0dp"
+            android:paddingBottom="15dp"
+            android:text="SafeLoop AAPS Settings" />
+
+        <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/setupAAPS"
+            layout="@layout/settingButton" />
+
+        <!--
+        <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/settingMasterMode"
+            layout="@layout/settingBool" />
+
+        <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/settingAdvancedAAPSMode"
+            layout="@layout/settingBool" />
+        
+
+        <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/settingPlaySoundOnSuccess"
+            layout="@layout/settingbool" />
+        -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="?android:attr/textAppearanceMedium"
+            style="@style/iBotTitle"
+            android:layout_margin="0dp"
+            android:paddingBottom="15dp"
+            android:text="Nightscout settings"
+            android:id="@+id/nightscoutTitleID"/>
+        <!--
+            <include
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/settingSimulateSMS"
+                layout="@layout/settingBool" /> -->
+        <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/settingsNSURL"
+            layout="@layout/settingsString" />
+
+        <!--        <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/settingNSSecret"
+            layout="@layout/settingsString" />
+        -->
+
+
+        <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/settingAAPSPhoneNumber"
+            layout="@layout/settingsString" />
+
+        <!--
+        <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/settingNSSyncEnabled"
+            layout="@layout/settingbool" />
+        -->
+
+        <!--
+        <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/settingSyncAll"
+            android:visibility="gone"
+            layout="@layout/settingButton" />
+          -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="?android:attr/textAppearanceMedium"
+            style="@style/iBotTitle"
+            android:layout_margin="0dp"
+            android:paddingBottom="15dp"
+            android:text="Device settings" />
+
+        <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/settingUsername"
+            layout="@layout/settingsString" />
+
+        <!--
+        <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/settingReceiveAllEvents"
+            layout="@layout/settingBool" />
+
+        -->
+
+        <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/settingStartOnBoot"
+            layout="@layout/settingBool" />
+        <!--<include android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/settingPolling" layout="@layout/settingBool" />-->
+        <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/settingOpenDirectly"
+            layout="@layout/settingBool" />
+
+        <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/settingIgnoreBattery"
+            layout="@layout/settingButton" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="?android:attr/textAppearanceMedium"
+            style="@style/iBotTitle"
+            android:layout_margin="0dp"
+            android:paddingBottom="15dp"
+            android:text="Treatment settings" />
+        <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/settingMaxCarbs"
+            layout="@layout/settingsInt" />
+
+        <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/quickBolusAmount"
+            layout="@layout/settingsInt" />
+
+
+        <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/bolusSafetyPromptLimit"
+            layout="@layout/settingsInt" />
+
+        <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/insulinPeakTime"
+            layout="@layout/settingsInt" />
+
+                <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/insulinHalfTime"
+            layout="@layout/settingsInt" />
+
+
+
+        <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/settingAlertButton"
+            layout="@layout/settingButton" />
+        <!--
+        <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/settingRequestOptimizer"
+            layout="@layout/settingButton" />
+        -->
+        <!--
+        <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/settingIOBThreshold"
+            layout="@layout/settingsInt" />
+
+
+        <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/startBackgroundService"
+            layout="@layout/settingButton" />
+        <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/testBackgroundService"
+            layout="@layout/settingButton" />
+        -->
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            android:visibility="gone"
+            android:id="@+id/settingsDebugBox">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                style="@style/iBotTitle"
+                android:layout_margin="0dp"
+                android:paddingBottom="15dp"
+                android:text="Debug settings" />
+            <include
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/settingDebugLogging"
+                layout="@layout/settingBool" />
+
+              <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/settingFabric"
+            layout="@layout/settingBool" />
+
+            <!--
+            <include
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/testErrorNotification"
+                layout="@layout/settingButton" />
+            <include
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/testSuccessNotification"
+                layout="@layout/settingButton" />-->
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

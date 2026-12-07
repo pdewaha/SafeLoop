@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:id="@+id/rootLayout"
+     android:layout_width="fill_parent"
+    android:layout_height="fill_parent">
+
+    <FrameLayout
+        android:id="@+id/content_frame"
+        android:layout_alignParentTop="true"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="56dp">
+     <!--   app:layout_behavior="@string/appbar_scrolling_view_behavior">-->
+
+    </FrameLayout>
+
+    <ProgressBar
+        android:minHeight="5dp"
+        android:maxHeight="5dp"
+        android:indeterminate="false"
+        android:layout_alignParentTop="true"
+        android:indeterminateDrawable="@drawable/progressbar"
+       style="?android:attr/progressBarStyleHorizontal"  
+        android:layout_width="match_parent"
+        android:layout_height="5dp"
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/DataAgeProgressbar" />
+
+    <!-- <ProgressBar
+        android:minHeight="7dp"
+        android:maxHeight="7dp"
+        android:indeterminate="false"
+        android:layout_alignParentTop="true"
+        android:scaleY="2"
+        android:progressDrawable="@drawable/progressbar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="7dp"
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/DataAgeProgressbar" />
+
+    -->
+    <!--
+    <include
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        layout="@layout/feedbackCanvas"
+        android:layout_alignParentBottom="true"
+    />-->
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        android:descendantFocusability="beforeDescendants"
+        android:clickable="true"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:id="@+id/focusContainer"
+        android:orientation="horizontal" />
+
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/navigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:background="?android:attr/windowBackground"/>
+
+</RelativeLayout >

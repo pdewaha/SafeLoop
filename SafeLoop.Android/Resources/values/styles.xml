@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+  <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+    <!-- Customize your theme here. -->
+    <item name="android:windowNoTitle">true</item>
+    <item name="android:windowActionBar">false</item>
+    <item name="colorPrimary">@color/colorPrimary</item>
+    <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+    <item name="colorAccent">@color/colorAccent</item>
+  </style>
+
+  <style name="highlightAttentionAlert">
+    
+  </style>
+
+  <style name="MyTheme.Splash" parent ="Theme.AppCompat.Light.NoActionBar">
+    <item name="android:windowBackground">@drawable/splash_screen</item>
+    <item name="android:windowNoTitle">true</item>
+    <item name="android:windowFullscreen">true</item>
+    <item name="android:windowContentOverlay">@null</item>
+    <item name="android:windowActionBar">true</item>
+  </style>
+  
+  <style name="EventEntryTime" parent="TextAppearance.Medium">
+    <item name="android:textSize">14sp</item>
+    <item name="android:textColor">@color/lightText</item>
+  </style>
+  
+  <style name="LogEntryTime" parent="TextAppearance.Medium">
+    <item name="android:textSize">14sp</item>
+    <item name="android:textColor">@color/lightText</item>
+  </style>
+
+  <style name="LogEntryType" parent="TextAppearance.Medium">
+    <item name="android:textSize">14sp</item>
+    <item name="android:textColor">@color/colorPrimary</item>
+  </style>
+
+  <style name="LogEntry" parent="TextAppearance.Medium">
+    <item name="android:textColor">@color/colorPrimaryDark</item>
+  </style>
+
+  <style name="informationCanvas">
+    <item name="android:background">@color/colorAccent</item>
+  </style>
+
+  <style name="informationCanvasText" parent="TextAppearance.Medium">
+    <item name="android:textSize">15sp</item>
+    <item name="android:textColor">@color/invertedColor</item>
+  </style>
+
+  <style name="TextAppearance.Large" parent="TextAppearance.Large">
+    <item name="android:textSize">20sp</item>
+  </style>
+
+  <style name="TextAppearance.Medium" parent="TextAppearance.Medium">
+    <item name="android:textSize">16sp</item>
+  </style>
+
+  <style name="TextAppearance.Small" parent="TextAppearance.Small">
+    <item name="android:textSize">11sp</item>
+  </style>
+  <!--
+  <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+    <item name="android:windowNoTitle">true</item>
+    <item name="android:windowActionBar">false</item>
+    <item name="colorPrimary">@color/colorPrimary</item>
+    <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+    <item name="colorAccent">@color/colorAccent</item>
+  </style>
+  -->
+  <style name="iBotTextinput" parent="android:Theme.Material.Light">
+    <item name="android:gravity">center</item>
+    <item name="android:background">@drawable/Input</item>
+    <item name="android:layout_margin">5dp</item>
+  </style>
+  <style name="iBotButton" parent="android:Theme.Material.Light">
+    <item name="android:gravity">center</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:layout_margin">5dp</item>
+    <item name="android:background">@drawable/RoundEditText</item>
+    <item name="android:textColor">#ffffffff</item>
+  </style>
+  <style name="ageIndicatorBox" parent="android:Theme.Material.Light">
+    <item name="android:gravity">center</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:layout_margin">3dp</item>
+    <item name="android:background">@drawable/BGOk</item>
+    <item name="android:textColor">#ffffffff</item>
+    <item name="android:paddingTop">5dp</item>
+    <item name="android:paddingBottom">5dp</item>
+    <item name="android:paddingLeft">3dp</item>
+    <item name="android:paddingRight">3dp</item>
+  </style>
+
+  <style name="dashbubbleLeft" parent="android:Theme.Material.Light">
+    <item name="android:gravity">center</item>
+    <item name="android:layout_marginTop">7dp</item>
+    <item name="android:layout_marginBottom">7dp</item>
+    <item name="android:layout_marginLeft">7dp</item>
+    <item name="android:background">@drawable/RoundEditTextLeft</item>
+    <item name="android:textColor">@android:color/white</item>
+    <item name="android:paddingTop">9dp</item>
+    <item name="android:paddingBottom">9dp</item>
+    <item name="android:paddingLeft">6dp</item>
+    <item name="android:minHeight">45dp</item>
+  </style>
+
+  <style name="dashbubbleRight" parent="android:Theme.Material.Light">
+    <item name="android:gravity">center</item>
+    <item name="android:layout_marginTop">7dp</item>
+    <item name="android:layout_marginBottom">7dp</item>
+    <item name="android:layout_marginRight">7dp</item>
+    <item name="android:background">@drawable/RoundEditTextRight</item>
+    <item name="android:textColor">@color/TextBGNeutral</item>
+    <item name="android:paddingTop">9dp</item>
+    <item name="android:paddingBottom">9dp</item>
+    <item name="android:paddingRight">6dp</item>
+    <item name="android:minHeight">45dp</item>
+  </style>
+  
+  <style name="dashbubble" parent="android:Theme.Material.Light">
+    <item name="android:gravity">center</item>
+    <item name="android:layout_margin">7dp</item>
+    <item name="android:background">@drawable/RoundEditText</item>
+    <item name="android:textColor">@color/TextBGNeutral</item>
+    <item name="android:paddingTop">9dp</item>
+    <item name="android:paddingBottom">9dp</item>
+    <item name="android:paddingLeft">6dp</item>
+    <item name="android:minHeight">45dp</item>
+  </style>
+
+  <style name="dashbubbleSmall" parent="android:Theme.Material.Light">
+     <item name="android:gravity">center</item>
+    <item name="android:layout_margin">7dp</item>
+    <item name="android:background">@drawable/RoundEditText</item>
+    <item name="android:textColor">@color/TextBGNeutral</item>
+    <item name="android:paddingTop">7dp</item>
+    <item name="android:paddingBottom">7dp</item>
+    <item name="android:paddingLeft">7dp</item>
+    <item name="android:paddingRight">7dp</item>
+    <item name="android:minHeight">38dp</item>
+  </style>
+
+
+  <style name="valueIndicator" parent="android:Theme.Material.Light">
+    <item name="android:gravity">center</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:layout_margin">3dp</item>
+    <item name="android:background">@drawable/RoundEditText</item>
+    <item name="android:textColor">#ffffffff</item>
+    <item name="android:paddingTop">5dp</item>
+    <item name="android:paddingBottom">5dp</item>
+    <item name="android:paddingLeft">3dp</item>
+    <item name="android:paddingRight">3dp</item>
+  </style>
+  <style name="iBotTitle" parent="android:Theme.Material.Light">
+    <item name="android:gravity">left</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:layout_margin">5dp</item>
+    <item name="android:textColor">#000000</item>
+    <item name="android:layout_marginTop">20dp</item>
+  </style>
+  <style name="label" parent="android:Theme.Material.Light">
+    <item name="android:gravity">left</item>
+    <item name="android:layout_gravity">bottom</item>
+    <item name="android:layout_marginRight">10dp</item>
+    <item name="android:textColor">@color/TextBGNone</item>
+    <item name="android:textSize">14sp</item>
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:padding">3dp</item>
+  </style>
+  <style name="valueStyle" parent="android:Theme.Material.Light">
+    <item name="android:gravity">right</item>
+    <item name="android:layout_gravity">bottom</item>
+    <item name="android:textColor">#000000</item>
+    <item name="android:textSize">17sp</item>
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:padding">3dp</item>
+  </style>
+  <style name="valueUnit" parent="android:Theme.Material.Light">
+    <item name="android:gravity">left</item>
+    <item name="android:layout_gravity">bottom</item>
+    <item name="android:textColor">#888888</item>
+    <item name="android:textSize">12sp</item>
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:padding">3dp</item>
+  </style>
+
+  <style name="AnalyticsCardHeader">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:textColor">#1E293B</item>
+    <item name="android:textSize">16sp</item>
+    <item name="android:textStyle">bold</item>
+  </style>
+
+  <style name="AnalyticsCardSubtitle">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:textColor">#64748B</item>
+    <item name="android:textSize">12sp</item>
+  </style>
+
+  <style name="AnalyticsSectionLabel">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:textColor">#64748B</item>
+    <item name="android:textSize">11sp</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:textAllCaps">true</item>
+    <item name="android:letterSpacing">0.06</item>
+  </style>
+
+  <style name="AnalyticsTileLabel">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:textColor">@color/TextBGNone</item>
+    <item name="android:textSize">12sp</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:paddingLeft">6dp</item>
+    <item name="android:paddingRight">6dp</item>
+    <item name="android:paddingTop">2dp</item>
+    <item name="android:paddingBottom">2dp</item>
+  </style>
+
+  <style name="AnalyticsTileValue">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:textColor">#0F172A</item>
+    <item name="android:textSize">19sp</item>
+    <item name="android:textStyle">bold</item>
+  </style>
+
+  <style name="AnalyticsTileUnit">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:layout_marginLeft">3dp</item>
+    <item name="android:textColor">#64748B</item>
+    <item name="android:textSize">12sp</item>
+  </style>
+
+  <style name="AnalyticsCompareLabel">
+    <item name="android:layout_width">0dp</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:layout_weight">1.1</item>
+    <item name="android:textColor">#475569</item>
+    <item name="android:textSize">14sp</item>
+  </style>
+
+  <style name="AnalyticsCompareValue">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:textColor">#0F172A</item>
+    <item name="android:textSize">15sp</item>
+    <item name="android:textStyle">bold</item>
+  </style>
+
+  <style name="AnalyticsCompareUnit">
+    <item name="android:layout_width">wrap_content</item>
+    <item name="android:layout_height">wrap_content</item>
+    <item name="android:layout_marginLeft">2dp</item>
+    <item name="android:textColor">#64748B</item>
+    <item name="android:textSize">11sp</item>
+  </style>
+
+  <style name="AnalyticsTileAlertBadge">
+    <item name="android:layout_width">18dp</item>
+    <item name="android:layout_height">18dp</item>
+    <item name="android:background">@drawable/redDot</item>
+    <item name="android:gravity">center</item>
+    <item name="android:text">!</item>
+    <item name="android:textColor">#FFFFFF</item>
+    <item name="android:textSize">11sp</item>
+    <item name="android:textStyle">bold</item>
+    <item name="android:visibility">gone</item>
+  </style>
+  
+</resources>
+

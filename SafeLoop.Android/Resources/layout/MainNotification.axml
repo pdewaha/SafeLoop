@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="fill_parent"
+    android:id="@+id/linearLayout1">
+
+    <TextView
+        android:text="115"
+        android:includeFontPadding="false"
+        android:layout_width="wrap_content"
+        android:layout_height="fill_parent"
+        android:textSize="38sp"
+        android:layout_marginLeft="3dp"
+        android:layout_marginRight="5dp"
+        android:textStyle="bold"
+        android:gravity="top"
+        android:id="@+id/MainNotificationBG"/>
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:layout_margin="6dp"
+        android:layout_weight="3">
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:text="IOB"
+                android:includeFontPadding="false"
+                android:textAppearance="@style/TextAppearance.Medium"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/MainNotificationUL"
+                android:gravity="left"
+                android:layout_weight="1"/>
+
+
+            <TextView
+                android:text="Medium Text"
+                android:includeFontPadding="false"
+                android:textAppearance="@style/TextAppearance.Medium"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="right"
+                android:textAlignment="textEnd"
+                android:id="@+id/MainNotificationUR"
+                android:layout_weight="3"/>
+        </LinearLayout>
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:text="bla"
+                android:includeFontPadding="false"
+                android:textAppearance="@style/TextAppearance.Small"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:id="@+id/MainNotificationLL"
+                android:gravity="left"/>
+
+
+            <TextView
+                android:text="secondline"
+                android:includeFontPadding="false"
+                android:textAppearance="@style/TextAppearance.Small"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="right"
+                android:textAlignment="textEnd"
+                android:id="@+id/MainNotificationLR"
+                android:layout_weight="3"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

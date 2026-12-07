@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:minWidth="25px"
+    android:minHeight="25px"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="15dp"
+    android:padding="10dp"
+    android:visibility="gone"
+    android:id="@+id/callout"
+    style="@style/informationCanvas">
+
+    
+    <TextView
+        android:text="Callout text"
+        android:layout_gravity="center"
+        style="@style/informationCanvasText"
+        android:gravity="center"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clickable="true"
+        android:id="@+id/calloutText" />
+
+    <LinearLayout
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:visibility="gone"
+    android:descendantFocusability="beforeDescendants"    
+    android:clickable="true"
+    android:focusable="true"
+	android:focusableInTouchMode="true"
+    android:id="@+id/focusContainer"/>
+
+</LinearLayout>

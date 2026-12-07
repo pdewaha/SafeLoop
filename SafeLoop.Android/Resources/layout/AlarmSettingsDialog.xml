@@ -1,0 +1,184 @@
+
+<LinearLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	android:orientation="vertical"
+	android:minHeight="100dp"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content">
+
+	<LinearLayout
+		android:orientation="vertical"
+		android:layout_margin="15dp"
+		android:paddingBottom="15dp"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content">
+
+
+		<LinearLayout
+			android:orientation="horizontal"
+			android:minWidth="25px"
+			android:minHeight="40dp"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginBottom="10dp"
+			android:layout_marginTop="10dp"
+			android:id="@+id/linearLayout1">
+
+
+			<TextView
+				android:text="Alerts on low"
+				android:textAppearance="@style/TextAppearance.Medium"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:id="@+id/flipboxTitle"
+				android:textColor="@android:color/black"
+				android:layout_weight="1"/>
+
+			TextInputEditText
+				android:layout_width="wrap_content"
+				android:layout_height="match_parent"
+				android:id="@+id/lowWarningThreshold"
+				android:layout_gravity="center"
+				android:layout_weight="1"
+				android:hint="mg/dl"
+				android:inputType="numberDecimal"
+				android:imeOptions="actionDone"
+				android:background="@drawable/Input"
+				style="@style/iBotTextinput"/>
+
+			<Switch
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:id="@+id/lowAlertCheckbox"/>
+
+
+		</LinearLayout>
+
+
+		<LinearLayout
+			android:orientation="horizontal"
+			android:minWidth="25px"
+			android:minHeight="40dp"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginBottom="10dp"
+			android:layout_marginTop="10dp"
+			android:id="@+id/linearLayout1">
+
+
+			<TextView
+				android:text="Warning low"
+				android:textAppearance="@style/TextAppearance.Medium"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:id="@+id/flipboxTitle"
+				android:textColor="@android:color/black"
+				android:layout_weight="1"/>
+
+			TextInputEditText
+				android:layout_width="wrap_content"
+				android:layout_height="match_parent"
+				android:id="@+id/lowWarningThreshold"
+				android:layout_gravity="center"
+				android:layout_weight="1"
+				android:hint="mg/dl"
+				android:inputType="numberDecimal"
+				android:imeOptions="actionDone"
+				android:background="@drawable/Input"
+				style="@style/iBotTextinput"/>
+
+			<Switch
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:id="@+id/lowWarningCheckbox"/>
+
+
+		</LinearLayout>
+
+		<LinearLayout
+			android:orientation="horizontal"
+			android:minWidth="25px"
+			android:minHeight="40dp"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginBottom="10dp"
+			android:layout_marginTop="10dp"
+			android:id="@+id/linearLayout1">
+
+
+			<TextView
+				android:text="Warning on high"
+				android:textAppearance="@style/TextAppearance.Medium"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:id="@+id/flipboxTitle"
+				android:textColor="@android:color/black"
+				android:layout_weight="1"/>
+			TextInputEditText
+				android:layout_width="wrap_content"
+				android:layout_height="match_parent"
+				android:id="@+id/highWarningThreshold"
+				android:layout_gravity="center"
+				android:layout_weight="1"
+				android:hint="mg/dl"
+				android:inputType="numberDecimal"
+				android:imeOptions="actionDone"
+				android:background="@drawable/Input"
+				style="@style/iBotTextinput"/>
+			<Switch
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:id="@+id/highWarningCheckbox"/>
+
+
+		</LinearLayout>
+
+		<LinearLayout
+			android:orientation="horizontal"
+			android:minWidth="25px"
+			android:minHeight="40dp"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginBottom="10dp"
+			android:layout_marginTop="10dp"
+			android:id="@+id/linearLayout1">
+
+
+			<TextView
+				android:text="Alerts on high"
+				android:textAppearance="@style/TextAppearance.Medium"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:id="@+id/flipboxTitle"
+				android:textColor="@android:color/black"
+				android:layout_weight="1"/>
+
+			TextInputEditText
+				android:layout_width="wrap_content"
+				android:layout_height="match_parent"
+				android:id="@+id/highAlertThreshold"
+				android:layout_gravity="center"
+				android:layout_weight="1"
+				android:hint="mg/dl"
+				android:inputType="numberDecimal"
+				android:imeOptions="actionDone"
+				android:background="@drawable/Input"
+				style="@style/iBotTextinput"/>
+			<Switch
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:id="@+id/highAlertCheckbox"/>
+
+
+		</LinearLayout>
+		<include
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			layout="@layout/callout"
+			android:id="@+id/DialogFeedback" />
+
+	</LinearLayout>
+
+
+
+</LinearLayout>

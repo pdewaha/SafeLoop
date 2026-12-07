@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+  <item
+      android:id="@+id/menuDashboard"
+      android:checked ="true"
+      android:icon="@drawable/dashboard"
+      android:title="@string/title_dashboard" />
+
+  <item
+       android:id="@+id/menuNotification"
+       android:checked ="false"
+       android:icon="@drawable/protocol"
+       android:title="@string/title_notifications" />
+</menu>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+  <item
+      android:id="@+id/menuDashboard"
+      android:checked ="true"
+      android:icon="@drawable/baseline_dashboard_black_24"
+      android:title="@string/title_dashboard" />
+  
+  <item
+      android:id="@+id/menuAnalytics"
+      android:checked ="false"      
+      android:icon="@drawable/baseline_invert_colors_black_24"
+      android:title="@string/title_analytics" />
+    
+  <item
+       android:id="@+id/menuNotification"
+       android:checked ="false"       
+       android:icon="@drawable/baseline_assignment_black_24"
+       android:title="@string/title_notifications" />
+
+</menu>

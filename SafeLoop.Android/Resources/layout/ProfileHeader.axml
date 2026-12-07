@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:layout_gravity="top"
+    android:id="@+id/profile">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="8dp"
+        android:layout_marginRight="8dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="2dp"
+        android:layout_weight="1"
+        android:alpha="0.92"
+        android:gravity="center_vertical"
+        android:layout_gravity="top">
+
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_alignParentLeft="true"
+            android:layout_marginLeft="2dp"
+            android:text="Profile"
+            android:textSize="13sp"
+            android:id="@+id/profileInfo"
+            style="@style/dashbubbleSmall" />
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" >
+        </Space>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_marginLeft="4dp"
+            android:text="Errors"
+            android:textSize="13sp"
+            android:visibility="gone"
+            android:id="@+id/errorInfo"
+            style="@style/dashbubbleSmall" />
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" >
+        </Space>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_alignParentRight="true"
+            android:layout_marginRight="2dp"
+            android:text="Target"
+            android:textSize="13sp"
+            android:id="@+id/stopAllInsulinText"
+            style="@style/dashbubbleSmall" />
+
+    </LinearLayout>
+</LinearLayout>
+
+
+<!--
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:layout_gravity="top"
+    android:id="@+id/profile">
+
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_gravity="top">
+
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="P"
+                style="@style/dashbubble"                
+                android:id="@+id/profileInfoPrefix"
+                android:paddingRight="0dp"
+                android:layout_marginRight="0dp"                
+                android:background="@drawable/HalfRound"
+			 />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="rofile"
+                style="@style/dashbubble"
+                android:paddingLeft="0dp"
+                android:layout_marginLeft="0dp"
+                android:id="@+id/profileInfo"
+			 />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Target"
+            android:layout_weight = "1"
+            android:id="@+id/targetInfo"
+            style="@style/dashbubble" />
+
+    </LinearLayout>
+</LinearLayout>
+
+
+-->

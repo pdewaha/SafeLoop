@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:paddingTop="5dp"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent">
+
+   
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/protocolSwipeRefresh"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="10dp"
+            android:layout_margin="10dp"            
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:backgroundTint="@color/BGNeutral">
+
+                <TextView
+                    android:text="Date"
+                    android:textAppearance="@style/TextAppearance.Medium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
+                    android:paddingTop="7dp"
+                    android:paddingBottom="7dp"
+                    android:gravity="center"
+                    android:id="@+id/tfTuningDate"/>
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <Button
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/tfRefreshButton"
+                    android:text="Request refresh" />
+
+            </LinearLayout>
+
+          
+            
+        <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:id="@+id/tfGlycogen"
+            layout="@layout/tuningSegment" />
+            
+        <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"                
+            android:id="@+id/tfBasal"
+            layout="@layout/tuningSegment" />
+
+            
+        <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"                
+            android:id="@+id/tfInsulin"
+            layout="@layout/tuningSegment" />
+
+            
+        <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:id="@+id/tfCarbs"
+            layout="@layout/tuningSegment" />
+
+        </LinearLayout>
+
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+</LinearLayout>

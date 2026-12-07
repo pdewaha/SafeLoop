@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="15dp">
+
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAppearance="?android:attr/textAppearanceMedium"
+        style="@style/iBotTitle"
+        android:text="Pump settings" />
+    <!--
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_margin="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="2"
+            android:textAppearance="@style/TextAppearance.Medium"
+            android:layout_marginBottom="10dp"
+            android:id="@+id/settingTitle"
+            android:gravity="center_vertical"
+            android:padding="5dp"            
+            android:text="Upload data to Nightscout" />
+
+
+        <Switch
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:id="@+id/switchSyncNightscout"
+            android:gravity="center_vertical"
+            android:layout_gravity="right" />
+
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_margin="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="2"
+            android:textAppearance="@style/TextAppearance.Medium"
+            android:layout_marginBottom="10dp"
+            android:id="@+id/settingTitle"
+            android:gravity="center_vertical"
+            android:padding="5dp"            
+            android:text="Play sound on command" />
+
+
+        <Switch
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"            
+            android:id="@+id/switchCommandSound"
+            android:gravity="center_vertical"
+            android:layout_gravity="right"
+            android:layout_weight="0" />
+
+
+    </LinearLayout>
+    -->
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_margin="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="2"
+            android:textAppearance="@style/TextAppearance.Medium"
+            android:layout_marginBottom="10dp"
+            android:id="@+id/settingTitle"
+            android:gravity="center_vertical"
+            android:padding="5dp"            
+            android:text="Measure response time" />
+
+        <Button
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:id="@+id/measurePumpButton"
+            android:background="@drawable/roundedittexthl"
+            android:text="Execute"
+            android:enabled="true"
+            android:layout_gravity="right" 
+            android:layout_weight="0"
+            style="@style/iBotButton"/>
+
+
+    </LinearLayout>
+
+     <LinearLayout
+        android:orientation="horizontal"
+        android:layout_margin="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="2"
+            android:textAppearance="@style/TextAppearance.Medium"
+            android:layout_marginBottom="10dp"
+            android:id="@+id/settingTitle"
+            android:gravity="center_vertical"
+            android:padding="5dp"            
+            android:text="Manually ask BG" />
+
+        <Button
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:id="@+id/askBGButton"
+            android:background="@drawable/roundedittexthl"
+            android:text="Execute"
+            android:enabled="true"
+            android:layout_gravity="right" 
+            android:layout_weight="0"
+            style="@style/iBotButton"/>
+
+
+    </LinearLayout>
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_margin="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="2"
+            android:textAppearance="@style/TextAppearance.Medium"
+            android:layout_marginBottom="10dp"
+            android:id="@+id/settingTitle"
+            android:gravity="center_vertical"
+            android:padding="5dp"                  
+            android:text="Ask pump data directly" />
+
+
+        <Button
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:id="@+id/askPumpButton"
+            android:text="Execute"
+            android:background="@drawable/roundedittexthl"
+            android:enabled="true"
+            android:layout_gravity="right" 
+            android:layout_weight="0"
+            style="@style/iBotButton"/>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_margin="10dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="2"
+            android:textAppearance="@style/TextAppearance.Medium"
+            android:layout_marginBottom="10dp"
+            android:id="@+id/settingTitle"
+            android:gravity="center_vertical"
+            android:padding="5dp"            
+            android:text="Play alert on pump phone" />
+
+
+        <Button
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:id="@+id/playAlertButton"
+            android:background="@drawable/roundedittexthl"            
+            android:text="Execute"
+            android:enabled="true"
+            android:layout_gravity="right"
+            android:layout_weight="0"
+            style="@style/iBotButton"/>
+
+    </LinearLayout>
+</LinearLayout>

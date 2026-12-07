@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <OxyPlot.Xamarin.Android.PlotView
+        android:id="@+id/oxyplot"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="4dp" />
+
+    <TextView
+        android:id="@+id/chartModeChip"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginRight="46dp"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/chart_mode_chip"
+        android:clickable="false"
+        android:focusable="false"
+        android:paddingLeft="9dp"
+        android:paddingRight="9dp"
+        android:paddingTop="3dp"
+        android:paddingBottom="3dp"
+        android:text="Overview"
+        android:textColor="#CBD5E1"
+        android:textSize="10sp"
+        android:textStyle="bold" />
+
+</FrameLayout>

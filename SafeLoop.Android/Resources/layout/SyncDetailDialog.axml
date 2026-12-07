@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:p4="http://xamarin.com/mono/android/designer"
+    android:orientation="vertical"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:padding="30dp">
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Bolus"
+                android:textAppearance="@style/TextAppearance.Medium"
+                android:layout_gravity="left"
+                android:gravity="left"
+                android:id="@+id/SyncType" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Error"
+                android:layout_weight="1"
+                android:textAppearance="@style/TextAppearance.Medium"
+                android:layout_gravity="right"
+                android:gravity="right"
+                android:padding="5dp"
+                android:id="@+id/SyncTS" />
+
+        </LinearLayout>
+
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:text="Explication"
+            android:id="@+id/SyncMessage" />
+
+        <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/SyncAdditional"
+            layout="@layout/detailbox"/>
+
+                <include
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/SyncPayload"
+            layout="@layout/detailbox"/>
+
+    </LinearLayout>
+
+</ScrollView>

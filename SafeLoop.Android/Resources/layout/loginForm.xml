@@ -1,0 +1,88 @@
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:layout_gravity="top">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/loginForm"
+        android:layout_gravity="top">
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="15dp"
+            android:layout_marginRight="15dp"            
+            android:layout_marginTop="10dp"                        
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="?android:attr/textAppearanceMedium"
+                android:id="@+id/introText"
+                android:text="" />
+
+        </LinearLayout>
+
+        <EditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/roundedittext"
+            android:id="@+id/loginEmail"
+            android:padding="10dp"
+            android:maxLines="1"
+            android:inputType="text"
+            android:layout_margin="15dp"
+            android:imeOptions="actionNext"
+            android:hint="Email" />
+
+
+        <EditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/roundedittext"
+            android:id="@+id/loginPassword"
+            android:padding="10dp"
+            android:maxLines="1"
+            android:inputType="text"
+            android:layout_margin="15dp"
+            android:imeOptions="actionDone"
+            android:hint="Password" />
+
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="15dp"
+            android:layout_gravity="top">
+
+
+            <Button
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Login"
+                android:id="@+id/loginButton"
+                style="@style/dashbubble" />
+
+            <Button
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Signup"
+                android:id="@+id/signupButton"
+                style="@style/dashbubble" />
+
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

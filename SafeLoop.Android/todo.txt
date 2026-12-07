@@ -1,0 +1,1340 @@
+﻿Basic Nightscout Setup ToDO.
+
+> No values in dashbubbles, don't use values, but something else as default
+> Preview SMS always, if in SMS mode & show how many SMS will be sent
+
+
+
+
+
+
+
+
+
+
+
+
+NEED EXACT TIMER RIGHTS:
+
+adb shell am start -a android.settings.REQUEST_SCHEDULE_EXACT_ALARM -d package:org.safeloop.app
+
+
+
+
+
+
+
+
+
+
+
+
+TIPS on dashboard
+CHECK> Spelling of texts
+DONE> Add intro text
+DONE> Terms & Condition
+CHECK> Test Minor version announcement
+CHECK> Retry on non-sms response, with link to how it works.
+DONE> Need global kill switch
+DONE> Change target if no advanced support.
+DONE> Ne profile change in basic mode
+
+
+Absorb treatments from AAPS, link to own events etc.
+> Not so much work anymore, most is prepared, dad different types, and interpret them.
+> Test consuming method.
+Make communication more reliable, with cloud, delivered, retry etc..
+
+
+TESTING
+Install App on test phone, with sperate account to test nightscout setup with SMS feature.
+Use most modern AAPS version to test SMS compatibility.
+
+
+CHECK> Probe SMS reception with retry
+CHECK> Add programmed basal and other profilesettings to metrics for easy analysis, profilename and profileModulation
+
+Check> AAPS taking responsibility when already nightscoutsetup.
+CHECK: Alarm seems to get lost? After a while on nightscout mode.
+DONE> Splashscreen (https://docs.microsoft.com/en-us/xamarin/android/user-interface/splash-screen
+DONE> Profiles & CloudSettings not updated regularly?
+DONE> Check bootup strategy, awaiting data instread of, finalize setup, after dashboard, is nightscoutfetcher invoked?
+DONE> After device start in setup mode, first aaps inquiry looks always failed, after app restart it seems to work.
+DONE> Check for SMS rights when showing instructiondialog, when in SMS mode.
+DONE> Add Disclaimer page to use of app
+DONE>  Add dispatcher with variable in cloudsettings, if read go direct to setup, if not read (or use local device settings,for further tracking (?)
+DONE>  Add checkbox & text
+
+
+DONE> Add cloudsettings age & status.udpated age to aboutLU
+DONE> Hide fingerstick feature in pump settings & pump settings actions
+DONE> Remote commands don't work anymore.
+DONE: Fix Users/*/list/x not created bug
+DONE> Decouple nightscoutfetcher start from cloudsettinsg update
+DONE> No initial start of nightscoutfetcher
+
+DONE> About screen, with versions and profilesettings date, etc. for debugging maybe
+DONE> block signup & login buttons, when workign
+DONE> Need to requestmastermode not done during finishedsetup
+DONE> static mapper for cloudsettings, in bus
+DONE> stop backgroundservice when sessionm done
+
+
+CHECK> Revise, nightscoutfetcher launc, and sync to cloudsettings, Launch nightscoutfetcher first time, is not considered (datamaster?)
+CHECK> Test NightscoutFetcher with new treatment functionnality
+CHECK> Need import treatments, to absorb smb & basal.
+CHECK> Basal on safeloop does very often not fit to aaps assessment
+CHECK> Problem is, if temporary basal is canceled, it seams it is the last one used, and the creation of new one gets overriden, thus, we are back to profile basal
+CHECK> Maybe order by rid, verify how this is done actually, which order are events treated, and then when evaluating, how do we sort?
+CHECK> Check how I renew profiles? Seems my device has wrong profiles?
+
+DONE> Move dbCleaner to general cron, and job logic and refresh profiles
+
+Package Loopcontainer & react in high level class, so scenarios can be played.
+
+GlycogenModel, ihstory refresh goes wrong direction
+BUG GLYCOGEN, dose is manipulated, you can see the impactb bg prediction is right, but the compactDigest, contains the normal expected
+install from scratch, login, tap metabutton to load nightscout, it finishes, but somehow continues to load?, then finished at some point.
+When empty make message above chart (Importing data..  || Waiting for first data)...
+> Do it with explicit event sliek NightscoutFetch in progress, stopped.. etc..   (fashbaordfr)
+> Also do mass imports, when old status is too old?
+
+Probe logic in settingsfragment on ns & phonenumber
+Somehow when running setup wizard again, he asks again for phonenumber (reason?)
+On app start, sync all
+> SetupFragment
+> Ask nightscout link during signup/login (if not already present)
+> Block Nightscoutfetcher till the end.
+> Coordinator: Haveworking setup, if not backgruondservice, notification is link to setup
+
+CHECK> CloudSettings
+CHECK> ProfileFetcher during start, AAPS & Nightscout
+CHECK> Start or change Ngihtscoutfetcher based on ModeChange
+CHECK> Backgroundreceivers, startNightscoutFetch, need to make sure, that everything is setup (nightscouturl working, mode=nightscout.. etc)
+CHECK> if NightscoutFetcher gets called regularly
+
+> RequestMasterMode function which is taken into account by coordinator
+> Put is master mode somewhere else, in fucntiion of cloudsettings ( allows to take master mdoe)
+
+> Do I filter on rid? do i need to
+
+
+DONE> Refactor Settings*Controllers, with more generic approach
+DONE> Add polling enabled boolean to settingsfragment? SETTING_DEFAULT_POLLING_ENABLED
+DONE: Create SafeLoopCoordinator in backgroundservice
+DONE> AAps if in aaps mode
+DONE> Aaps device with direct connection
+DONE> Remove horizontal swipebar, in analytics preview, and add paddingleft
+DONE: Redo SettingsFragment controllers
+DONE: > Need FetcherDaemon launchplace
+CHECK > Do new features, comply with comresult? profilefetcher, statusfetcher
+CHECK > Devicestatushandler && alarmreceiver
+
+Ask for nightscout & aaps phonenumber on signup
+
+Are cloudsettings propagated?   Silencing alarm, doesn't seem to be taken into account on other device (prod)
+Crash on eventfragment
+
+DONE: Alarm & Loop to modern button
+CHECK: Aaps phone number in cloudsettings
+DONE: click on bolus carbs inverted 
+LATER: invitation link, with soliciation SMS
+DONE: Make buttons with First letter on dashboard C(arbs)..
+CHECK: settingsfragment. verifyurl, is called 2 times?
+DONE: Default device name is still Patric, should be devicename
+DONE: In debug mode, have my phonenumber in, shouldn't it be void?
+CHECK, after midnight Analytics, PPI calculations on sgv, are not considered from 00:00 01:00 (timezone issue?).
+DONE: Add Fabric optional switch to turn off tracking in settings
+DONE:Add Android version, or ios version to user.
+WATCH: Seems to be a local WIFI ISSUE: CHECK: Still firestore problems (on wifi only device?)
+CHECK: scrollview: Shorten somehow Analytics Preview (or horizontal swipe scrollview)
+DONE: When event times out, and then it got executed and message is received later on, it still is failed in list.
+DONE: extended basal or ebolus, does not extend, after sync update? or maybe it was cloudsettings update
+DONE: whens setting ebolus, current timeslot metrics don't get ebolus, thus, no extended line, even after statusupdate
+DONE: User data seems to miss (ACcess rights not sufficiount, security rules don't work)
+DONE: Add device type (android||..) to user.cs
+DONE: Add version to user document
+
+DONE: Simulate from scratch, signup login, etc.. on fresh installs, and empty firestore
+SHOULD BE OK: AuthFragment, disposed, after login, fragments.
+
+TEST: Handle Firebase auth lifecycle 
+
+TEST: Use authentication (maybe firestore will improve with this)
+DONE: Use device name for init of session cloudinit, as device name also storage update.
+DONE: Implement login/password form
+
+CHECK: IsUrgent status flag, to send directly without delayed
+CHECK: on first start of app, it doesn't sync SGVS
+CHECK: Have missing tracks, forcing update, but don't get all the points??
+DONE: prompt for background always on mainactivity
+DONE: backgroundservice reception aligned to android expections
+
+CHECK: firestore security rules in UAT
+CHECK: Getting 0 delta, which obviously come from replay
+CHECK: Detect cartridge change automatically
+CHECK: Last profile sync date, in analytics
+CHECK: cage, sage, iage, bage in metrics?
+CHECK: No delta when previous is more away than index-1
+CHECK: If event enters, which has a lower index then current status, what happens? Recalc sgv?
+CHECK: > Also during silencing, maincontroller, doesn't get update, and asks to silence, event when remote silenced.
+
+DONE: bgHeader bullet symmetrie
+DONE: Are cloudsettings propagated, in prod?   Silencing alarm, doesn't seem to be taken into account on other device (prod)
+DONE: Implement metrics history to analytics
+DONE: Simulate app kill
+DONE: kill activity when gone
+DONE: Reload bug on master, when activity is gone
+DONE: Master doesn't load status from disk? Instead waits for first sgvdemon
+DONE: Fix lastCarb & Bolus timeframe issue when live updates
+DONE: Implement meta analytics level (getPPI..)
+DONE: Seperate lastbolus & metrics bolus? fuse lastbolus too
+DONE: MainActivity, initial status fetch, how to handle?
+DONE: Implement increment counter, to see which status were missed
+DONE: ReDo sgvTracker
+DONE: Send all statuses to cloud, for sync purposes of metrics (manually change something with metaprofile b utton or directly in firestore)
+DONE: Move SGV like structure to status, as substructure
+DONE: Devicestatushandler, fillinextra, metrics.* like PPIO, a lot missing
+DONE: Generate PPIO, and aggregated information somehow?
+DONE: Don't need cache in SGV Folder
+DONE: Infite loop for some time, maybe timers? Debug timers, then when released, all other stuff happens, like Faield timeout for ping operation etc.. Nursery full everywhere.
+DONE: > Debug timers to see if it is that
+DONE: > Unresponsivness, a lot of nursery full, don't know what is going on, simulate by putting in offline mode?
+DONE: Status construction bug, when delta is 0, no update is produced
+DONE:  Master loads status from server instead of local (?),  D
+
+Completness:
+1)  Make grab of profiles compatible with master switch
+2)  Check if mode switch is respected (datamaster tear down up)
+
+Use authentication
+ > Implement authentication by mail
+https://firebase.google.com/docs/auth/users
+https://firebase.google.com/docs/auth/web/manage-users
+
+
+TEST: Manually ask BG through app, like pump data
+DONE: master loads backend onstart activity
+DONE: COB prediction line
+
+
+UNKNOWN: Status not working after reboot
+DONE: Only delay status if freshest
+CHECK: ormlake didn't contain cloudsettings, Auto logout, oneresume, onstart?
+DONE: Cloudsettings propagation: Repopulate settingsfragment, as it looks like, there is no updating, eventhough settings are received
+DONE: Delay status cloud upload to limit concurrency due to basal changes.. 
+DONE: Add error log if ex, is given on comresult, in ormbase
+DONE: pumpDataDate is useless
+DONE: Extend basal & ebolus in chartcontroller 
+DONE: Reload SGVS back to last confirmed -1 (Explains missed SGVs maybe)    
+DONE: Ask Pump status, did call jobBG
+DONE: CHECK: Quick bolus not working anymorel
+DONE: Loopmode during boot, with setupprofiles, also logincontroller, still working?
+DONE: Do simple setup logic
+DONE: Move intent smscommunicator to bus solution?
+DONE: FIRST: All intents are registered, master mode is only the switch which decides to ignore them, 
+DONE: > Make sure datamaster is always started
+DONE: > Refactor intent receiver, let it always run, maybe pure bus logic, s listeners keep running no matter wat?
+DONE: > Catch profilesupdated
+DONE: Check: profiles updates with profilessetup
+DONE: Check: Login and setupprofiles
+DONE: > Local vs Remote timeout, add meta info to the text description
+DONE: > Profile switch to 4 doesn't work
+
+
+CHECK: Sending to obselete token, cloud functions don't seem to clean obselete tokens
+CHECK: Slowlyness of app startup, login logout, without debugger connected
+CHECK: Watch function log, seems like master debug start, status comes in two times to functions?
+
+TEST: sync user settings after logging in, token may have changed when not connected?
+TEST: SGV on cloudfunction , and see if sgvs are correct when refreshing loads of data in graph
+TEST: Migrate firestore structure to authentication friendy structure
+DONE: Open after unlock not working.
+DONE, CHECK: URGENT, fix late delivery of events to master, then get executed.. Today 30 minutes timeout happened, and executed 1.2iu.. Server should compare serverts with creationts and reject
+OK TEST: > Check in firestore, the timestamps, confirmed, serverts can be used.
+OK TEST: > First, cancel late incoming
+OK TEST: > Second, cancel non-delivery to master (?how)
+OK TEST: > Check status when event comes, to actual. If failed comes in, and it was already failed, don't sho TESt through firestore manual mods?
+DONE: When starting and no status, initial notification on master seems default text from layout.axml
+DONE: Pump job status always returns failed
+DONE: bus not unregistered in lifecycle of activity
+IRRELEVANT: Background service ending, had no particualar job, feeling lonely.. And then no updates anymore > Before had onResume, then probably startBackgroundservice?
+DONE: Can't send ping anymore? Check why
+DONE: ppi doesn't work anymore
+DONE: SGVTRACKER not loading all from net, after login
+DONE: better reset session, reset storage keys etc.
+DONE: Ignore reception notification for receiveAll Slaves
+DONE: CloudSettings not put to cloud when settings changed
+DONE: CHECK: sgvTracker, doesn't reload everything when logged in, or late slave start.
+DONE: Master doesn't redraw charcontroller, or X offset is wrong
+DONE: NO TRUE: CHECK: when giving multiple bolus in timelot, even the failed one (remote bolus not available), are counted (maybe, check ?)
+DONE: Slave Draws past in future timeline.
+DONE: ProtocolFragment doesn't access right datastructure anymore, update
+DONE: When slave is starting it doesn't get/fetch latest data?
+DONE: CONFIRMED: I thinkg when starting master after a while, id is null, or set to ancient ormbase id, that's why sgv index = is sometimes 0 during start
+DONE: 1) bolus is not being propagated to slave, and not to sgvs?
+DONE: When deleting history in sgvs, first seems to have ID = 0
+DONE: Set Status ID to idnex, instead of that timemillis thing
+DONE: Implement receiveAll
+DONE: Events executed on Master, are send to all slaves, waste of energy and push, shouldn't be the case?
+DONE: Settingscontroller are buggy, don't set value before callback
+DONE: Check during start, if all core classes are present localy (if user delete data etc), because (AUTOLOGOUT)
+DONE: Check why there are null values in bolus etc, already from status? is it legit.
+DONE: SGV on cloudfunctions
+DONE: Test SGVS fetching on sgvTracker, with collection history
+DONE: SGVS, put new sgv into collection
+DONE: Implement users and user?
+DONE: Adapt cloudfunctions to new structure.
+DONE: Implement users and user
+DONE: Cloudfunctions, put status to current
+DONE: whend ata comes from firestore, id is overwritten by firestore id which is xavier?
+DONE: Migrate SGV to ormbase, for subcollection?
+DONE: Delete all documents in firestore, to see what happens when user is not inited, you can see it onCreate in fragments, which die.
+DONE: Add Login logic
+DONE: Use collections in FS for n.1
+DONE: Init all documents, during user signup, important,
+DONE: Rewrite listener on events it is now Events/userid/history
+DONE: Each ORMbase class, must Collection get getCollection, which evaluates path to document
+
+
+---------------
+Security:
+
+Semi-DONE: Add more checks and balances to treatments and commands sent
+Elabore more ideas
+
+-------------------
+
+AAPS:
+
+How to work with non adapted AAPS (devicestatus intents)
+- Modify AAPS and submit pull request
+
+--------------------
+VISUAL:
+ Check Coloring and adding logo
+ MAYBE: Put Letters infront of buttons
+
+
+----------------------
+
+IDEAs:
+Use SGV intent, to declare new slot?
+Verify, if missing SGV are detected by sgvTracker, turn off app, 20minutes later, load.. check, longtap reloaded it for me, sync seems to work, but need to trigger it on resume (backgroundreceiver doesn't know abou it)
+
+
+
+----------------------
+(?) Hide all nightscout support? As xDrip might be able to do that
+
+CHECK IF CASE: only make blink if updating, execpt bgheader line, maybe
+
+Understand push: https://firebase.google.com/docs/cloud-messaging/understand-delivery
+> I think, i don't set ttl right etc
+IMPORTANT: Delivernow or never, event commands to master, if fail, send to slave.
+
+Xavier app seems to have crashed in the night.
+
+(?) Inspect current profile setting, for debugging.
+(?) Use positive colors, ebolus, basal maybe?
+
+
+Think of solution, what state we want dashboard in, confirmed, or not? Like ebolus isActive==false, but we don't know for sure?
+
+OK: TEST, suspend, and suspend countdown
+OK: TEST, quickbolus
+
+
+TEST:  TDD
+TEST:  Seems to be OK: future: is ebolus & basal drawn to future, or backwards?
+TEST:  Graph:
+TEST: 	# no carb orbolus annotations
+TEST:	# on tap, show table with data
+TEST:	# Basal doesn't seem to becomplete, holes in it (IS FUNDAMENTAL PROBLEM, with not knowing what aaps state is, rebuild from sync as temp solution)
+
+TEST: StopAllInsulin, show no insulin treated right now.
+TEST: Still have 0.0 safetylimit, eventough it is 0.5 in settings
+TEST: cage, sage, get to none after a day or two
+TEST: Integrate stopEvent in live updates and also resumeevent
+
+TEST: Carb limit was set to 0, eventhough in settings panel,it was 60? maybe a default setting is roaming around, and cloudsettings is not initialized properly.
+TEST: Exception during update on stopInsulin
+TEST: Probable Bug, i think series, doesn't fill plugs, when sgv has been added, thus, no updates.
+TEST: On focus doesnt directly open keyboard.
+TEST: carb dialog, if clos dialog, when focus, keyboard opens, when cancel, keyboard stays open
+TEST: onresume doesn't fix timing in protocol fragment
+TEST: Make dedicated bolusDialog, correctiondialog interferes too much..
+TEST: > Warning dialog also comes when giving carbs
+TEST: Settings to warning confirmation dialog, when over safety bolus
+TEST: Implement high alerts.
+TEST: Alarm notifications stack, insted of replacig each other
+TEST: Add Carb Dialog, with carbs to enter, and bolus dialog with units to enter.
+TEST: Events, make sure, it is updated if new version arives in protocol
+// CHECK: Analyse status delivery, sometimes double pushes (event change triggererd), and skips
+TEST: reload times in protocol list, when on resume
+TEST: On refresh on protocol, active events not been updated.
+	> If last is not finished, don't use his id to offset
+TEST: long click no ebolus, to disable it directly
+TEST BUG: Input text field for alertsettings, doesn't work, resets number when emptyien field.
+TEST: Redraw all the line in graph, not deltas, it is unreliable. rewrite, get newst stuff, but keep newest FS sync
+TEST: SGVTracker needs to reload more often, as new push policy is not reliable
+TEST: New Graph & SGVTracker
+TEST: Initial load while booting app
+TEST: MergeFromRaw in Series
+TEST: Revise chartcontroller
+
+TEST: Make notification vibrates longer
+
+Always alarm point in dashboard, (alarm off, if nothing on, add dialog, which 4 alerts and their state)
+
+Need to address, when there is no valid authentication, or internet, when booting up, sgvtracker depends on preloading data, same for getStatus initially from fs
+
+BUG: With ebolus, duration is less, than job duration, but looks like it is remaining.
+
+Discrepancy between predicted value and in openaps statement?
+
+If Internet comesback, reload status on main activity.
+make oxyplot add values, not redo the whole thingg
+
+Really need to streamline access and file permissions, missed token, as I had exception of startup, somehwere in sqlite.
+
+
+TODO: Make SMS deliver system working
+
+LATER IMPORTANT: Only show SMS feature, when permission is available, and actual sim card etc there.
+LATER FIND ERROR IN: Automate prebuild google services 
+
+LATER: Need to find solution, to cancel Event which reaches FS too late, need to cancel, and let slave know
+> Also need timer on FS, if there is no answer from Master after push timeout limit
+
+Take over values returned from AAPS.. Gave 8.5, but max hit, an aaps gave only 2.. need to correct, the original value.
+
+LATER: SMS Option only, include delivery options, cloud, sms etc, also not important if local and master
+LATER: Move Archiving to triggers, not devices.
+LATER: Revise distribution logic of Triggers, when for e.g. Slave executes by SMS, and updates own states.. etc
+
+FS Store TEST CASES ----
+OK: TEST: Slave, execute, battery change, see if it reaches master
+OK: TEST: Slave, execute, battery change, see if master launches status rerun
+OK: TEST: Slave, execute real operation, target change, check if executed
+OK: TEST: Slave, execute real operation, see if executed state reaches slave.
+OK: TEST: Execute master target change, see if success reaches slave, and is muted, in case of not all treatments
+OK: TEST: Execute master target change, success should reach slave, only make sound, when settings receiveall activated
+
+TEST: Check if there are still cloudsettings loops
+TEST: Update timer of bg, is 1 eventhough 1 hour old stuff. tap says, date is recent? Too frequent update of created?
+
+
+DONE: Limit quick bolus value
+DONE: quickbolus dose in cloudsettings
+DONE: Add peak delay to settings
+DONE: Settings, when newly installed, safelevel = 0?
+DONE: During carbs entering, have next button, instead of done
+NOT POSSIBLE: extrapoalte ebolus & maaybe basal over now timeframe
+
+DONE: DateTime not local in locals, for log.X calls, thus cloud events overweight
+DONE: CHECK: set Debug not debugging, when in release.
+
+DONE: Bullet alignment for Alarms & warning
+DONE: OnFocus change still relevant
+DONE: Average BG bug
+DONE: FIX too much PPI when datebased query..
+DONE: PrePeakinsuling now
+DONE: Total DD insulin, Yesterday, Today
+DONE: - Split by, basal, bolus, also gr
+DONE: Long click on chart to force refresh
+DONE: Tap on alarm notification to open silence dialog?
+DONE: Add prediction line
+DONE: Predicted data in status seems to have just 5-6 while original devicestatus has many more
+DONE: TEST: basal doesnt seem to go to the end, still, Basal is not really rigt, I assume (has 0 absolutes)
+DONE: IDEA: maybe weird enacted comes from treatments changes within the status timeslot.. 
+DONE: > Test it in UAT, set on aaps manually..
+DONE: > Confirmed, enacted is not touched by temporary changes
+DONE: TEST: basal doesnt seem to go to the end, still, Basal is not really rigt, I assume (has 0 absolutes)
+DONE: Was ok check firestore current status, with weird basal, had huge absolute, and low 0.15 basal.. but 1200 something abs
+DONE: TEST: 1h is moving
+DONE: Analytics line in dashboard.
+DONE: Analytics tab 
+DONE: simplify basal logic and ebolus logic, rely on sync
+DONE: eBolus double drawn, not cleared
+DONE: Last timepoints, cut them if actual status is there
+DONE: Retouch analytics line, format, and size
+DONE: Implement should showDetails on Event, to use in instructionDialog.
+DONE: > Current approach is too simplistic, as it wouldn't show mealevent with one bolus
+DONE: Play sound on longclick
+DONE: StopAllInsulin state was wrong with basal > 0, used absolute instead of rate
+DONE: add LongClick Handler bug
+DONE: Finish Analytics Fragment.
+DONE: Somehow, alarm gets red on high, but when onresume, it turns green again
+DONE: ProgressBar on top, doesn't update
+DONE: Quickbolus
+DONE: Settings, saving something like maxbolus, carbs get set to 0, and maxbolus then too, after app restart.
+DONE: Colors in stopinsulinController && updateTimer
+DONE: Logs, on switch of checkbox, content not refreshed
+DONE: Stop all insulin on main screen, now we wouldn't need treatmentfragment anymore
+DONE: confusuion with double input, hooks are related to each aother?
+DONE: Re-Render chart when alarmsettings change.
+DONE: ebolus works only for  30mins resolution, it seems, supplied 80mins, and it turned out 60 by pump or aaps
+DONE: ebolusDialog, allows command with 0 dose
+DONE: hide additional if it is only one job
+DONE: Make setting for limit bolus, with prompt
+DONE: Add prompt in bolus
+DONE: confirmation dialog missing cancel
+DONE: long press to disable or enable all alarms.
+DONE: Cancel Alarm Notification is any.
+DONE: Add silence stuff, to the alert settings dialog?
+DONE: Update calcualtions when carb absorption speed is set
+DONE: When alarm active, override normal settings like (Alarms are turned on or off)
+DONE: Add carbs to carb box, when specified in aentry. carbs.hasvalue
+DONE: Seperate activedeferred and last treatment
+DONE: Init state of dashbubble is too different to end result, makes weird transisitopj
+DONE: Make carb absorption speed to spinner
+DONE: AndroidAPS, remove limitation
+DONE: Make numberpicker, sexier
+DONE: Make carbs and bolus clickable, with dialogs to give carbs or bolus.
+DONE: Alarm, if tap warning, auto tap alert
+DONE: Different sounds for different levels of alert warning
+DONE: Make carb button and bolus button visible, all the time, not hidebg
+DONE: Layout, change logic of dashboard tags
+DONE: Just put button in settings, for alert settings
+DONE: Finish layout etc and configure of thresholds in alarmsettings
+DONE: configureTextInput, in dialog.cs, generalise for normal use, actually just doubleadjust.
+DONE: AlarmDialog, when all inactive, use to activate alarm features
+DONE: Intelligent high priority pushes on node.js
+DONE: Overwrite previous statuses
+DONE: Padding alarm
+DONE: Had error during load of series (Sequence contains no elements).
+DONE: Put logs and masterfragment together
+DONE: Revise Events history, protocol, for pertinent details in detaildialog
+DONE: Cloudsettings are getting overwritten, when new devices app install starts, saw it in aapssync
+DONE: Add Ignore battery to settings
+DONE: Freshly install app in release, couldn't gather token, only worked on LG, not master or a20
+DONE: In Master mode, should hide msater phonenumber asking
+DONE: Tap on chart to see data
+DONE: sgvtracker, seperate series and saving consistent datea in db, 
+DONE: use aps sync systme on clients, and master to log incoming push etc.
+DONE: Remove plot model construction, from existing dataset, decouple
+SHOULD BE DONE: When he was low 40, and value was the same, we didn't get updates, delta was the same -X, instread of 0, but timer updated, and set it was recent?
+DONE: Pull to refresh on main screen, with new fetch of status from server.
+DONE: TEST: Treatments like basal may not show up fast enough, but are in openaps opinion: treatment date is in a future index slot, than status.
+DONE: > Maybe not, got a case where temp basal, index was right, but was not shown, instead it was default profile basla
+DONE: Master makes update, then force tbasal, see if it gets propagated
+DONE: Lock device in debug mode, by taking internet away
+DONE: > stability issues, when no internet shown. ui openapsopinion button dead, happens when tapping on protocol?
+DONE: Need to contextualize, an log more on cloudfunctions, don't what I'm looking at.
+DONE: Crashalytics
+DONE: IAGE on slave saved, doesn't get re-evaluated during status sync, when send to slave., but normal 5 minutes recalc, takes it into consideration.
+DONE: getStatus().spawnEvent, is not fail safe, when there is no event, implement a common context object, which contains logic, or iface Backgroundservice and mainasctivity
+DONE: Adjust Treatmenthandler, index by getStatus().spawnEvent
+DONE: Fix discrepency between, newly spawned event timeindex and status timeindex
+DONE: Battery age, etc, doesn't seem to be working
+DONE: Make Notification sound, upon reception, by master.
+DONE: Immediate fail of event, when offline
+DONE: WHEN executing something, the alarm goes off each time, e.g. temp target. > Receivestatus in backgroundservicereceiver, can't distinguish between, status update and just a delta.
+DONE: Cancel temporary doesnt work
+DONE: Adjust Alert texts for lows etc.
+DONE: Test if, status is saved often
+DONE: Reset AlarmActive when app starts, to have clean state
+DONE: Syncing too quick with cloud, onResume?
+DONE: Alarm on all devices, with local settings in user sync
+DONE: Warning on all devices, with local settings in user sync
+
+DONE: AlarmSettings setting in settingsfragment, slaveLow Enabled?
+DONE: dashboard fragment, controller with low indicator, or high indicator, need settings local, to see if active
+DONE: Alarmdialog to silence cloudsettings
+DONE: Update mute timer
+
+DONE: Revision addiontal information box in dialogbox, iwerflesseg, strpiped down
+DONE: Click on Silent text to check checkbox
+DONE: Remove Nightscout from settings if not master
+
+DONE: Add silent button 
+DONE: Set profile directly, not cancel current.
+
+bug?: Receive all treatments on my device is off, yet I received a push from Jeannes handy...
+
+Need to restart data master app, for full effect.. no run propery with tspooler, null..
+Protocol crashes if tapped twice on aps, or no internet conn?
+Update profiles through intent,local profile, poll profile through intent
+
+STILL TRUE?: Failed events show in graph
+
+TEST: Usage 1: Upload device status to ns, from device master, also sgv
+TEST: Usage 2: Remote alarm
+
+DONE: Send Cloudsettings to all devices Node.js
+DONE: Move BG Low High etc settings to cloudsettings
+DONE: IF I switch setting for sound for instance on Master, is it executed immediately, or passes through firestore? is it efficient
+DONE: activating nightscout upload, make nightscout settings check, and only if working, save true, also remove on of the two switch, settingsf, or carefragm
+NOT AN ISSUE: double execution of devicestatussync? Make breakpoint at beginning.
+TEST: NS UPLOAD FROM MASTER, if settings right
+TEST: hypo snacks do need nothing to cob
+TEST: Last bolus shown even when carbs 0
+TEST: Need to evaluate target on every status, when temp, ass it is time variant, 
+NOT Fixed, should be alright?: Having two boluses, in same index, doesn't add upm, and reflects in sgv, just last one
+TEST: isUpdate is not working
+
+> Problem with .index, no events in sync, because index is off, with status
+> Graph shows not success event
+
+> Add exact date to protocol entires dialogs
+> update remoteviews, instead respawning channel
+> DUE TO SGV containing the data already, which gets done by devicestatussync, which doesn't check on SUCCSESS... Hard, as Event timeindex might be older than current?
+> Hypo not doing anything, carbs not booked too
+
+
+> Phonedata datetime always inifite low
+> AAPS, accept profilenames in profile command
+
+> Init Target instead of temptarget
+> If target equals statustarget, make show feedback in eventdialog, deny request.
+
+> Build target and profile bulelts
+> Extended bolus reported from devicestatus, reporting too low duration
+> Notify device when can't deliver immediate push
+
+> DONE: Added id, but don't know what happens with oaps, when loop suspended.
+> DONE 17:57, dupliacte? same sgv, but no delta.. 
+
+
+> Need init command, for aaps to send status of profile active, and profile settings
+> Make sure datetime is right, it is not updated? had status whcih awas old, there was 3minutes old..
+
+> Also check if we are not double booking boluses etc in sgvs, when life updateting and treatmentanaylsing
+> enacted.bolus & enacted.carb is now not used anymore?
+	> Where to hook
+
+	DONE & NEED CHECK: When data is outdated, can't do carbs etc, because no profile settings
+
+> basal enacted
+
+> No support for Basal changes live, and Ebolus (complicated, we might overrun, .pump settings with local event, which are not best authority)
+> Need to optimize fetching from FS for chart
+> Prediction lines
+> When data comes in and is not received, need to get SGV from server.
+
+> Crashalitics? Or auto restart?
+
+- TEST: Last bolus is 3.5 days ago, eventhough it seems to detected during devicehandler
+- TEST: Temp basal got set 0, event got spawned, but status did not update
+
+
+> All major features adressed here, Chart, Checking of functionality, Profile modulation..
+
+- Interface for Temporary Targets (?)
+- Interface for Profile Switch (?)
+
+- Check if profile over 10minutes, is terminated by normal profile treatment
+- Check if temp target get's an auto cancel after X minutes
+
+- Check treatment handler scenario, where profile switch import new profiles, are those treated like they should, save new profiles in FS
+- Check, is extended bolus cancel event existent? We need it to update from aaps, then push new status to client..
+
+
+
+- Series for oxiplot, database of values (sqlite?, local, do it on reception of status, in backgroundreceiver, but what on bootstrap? Need a file on server too)
+- Use SGV Table, load SGVs from Server, when in slave mode
+- Check if SGV's are spawned locally in DB, and on FS, after a while.
+
+
+- TESTING: Add temp target in NS, see it immediatly on client, cancel target, need to see new target immediately
+ - modify aaps with new commands
+
+
+
+
+Improvements ---------------
+- One Collection per user..
+- Check authentifcation mechanism, doesn't work
+
+#### NEED MORE TESTING ##########
+
+- Filter events before evaluating status?
+- : Optimize syncing with FS, and local, in master and non master mode
+
+
+#### DONE ########
+DONE: Streamline pump actions, silence & alarm in pump activites
+DONE: client now silecedoo
+DONE: eBolus not execute on dashboard?
+DONE: Use calculator datetotindex, more, deviate only on collision
+DONE: Graph doesn't work
+DONE: Ignore old devicestatusupdates from AAPS (15mins now)
+
+DONE: Common settings, shared
+DONE: EBLOUS not syncedimmediately
+NOT AN ISSUE: profile 3  set in safeloop, with 3 not full name?
+DONE: temp target has no time indication
+DONE: temp target is not considered in carbcalc
+DONE: ebolus, from treatmentfragment, no initcalc done, with initial values already filled in, no confirm button
+DONE: eventmanager, execute in backgruond
+
+ping
+deleting iage etc, need to give them longer timer.. 1month, cleanup service
+clean settings tab
+add very slow to absorb options
+> Check log files
+#battery age
+#basal iop in dashboard
+#openaps date in timer
+> Target missing
+> battery age
+> Custom notification, bigger BG
+> DBCleaner
+> Insulin stop all, doesn't support live.. need to implement all those
+> notification updates not working on client
+> Graphs. > Fixed by NOde.js
+> SGV Data is not synced to updates of events (important for bolus etc)
+> Check TransactionAnalyser vs life Sync updates, redundant?
+> Use timeindex in event sgv&status live update
+> NEed to fuse, and normalize all events from timeindex
+> Thread for graph
+> restructure graph calls (if mas1ter do nothing..etc)
+> No values on notifrication on my phone
+
+> old time indicator, 9minu, but still green?
+> Last bolus not updated
+> wakelock for backgroundservice main status touch upp routine
+> Send high priority push, when BG < 100
+> Combo bolus not working
+> fms service, 129. somewhat not saved like it should but instead as ormbase, .. check types.. datetime is missen, author too?
+> Event coming from slave, has no RID, and is not really saved properly, tag = ormbase, type=event (ok), datetime=0, author=null
+> Need to save state in ormlake, for fast scanning, during getLastBolus (where = SUCCSES)..
+Event Problems: Event has two datetimes, author too
+- ProfileSettings were all 0?
+ACTIVE - DEBUG Check when Master is done, where is event saved and or send to Bus? No local master eventupdate is being done after transaction update?
+
+- BUG: master app doesn't refresh, after resume, when treatment done in aaps
+    - 5.3 old when starting app, or resuming
+
+- Finalize importer, are all releveant treatments being considered?
+- Done: Have logical error, should'nt spawn events from Profile And Temp Target
+
+- Temporary target events
+D - Create EventTypes, START, STOP, New high low..
+D - add temphigh, low to status.
+D - Catch Treatments and spawn events
+D - Cancel isActive dynamic might be complicated
+D - put in status.profileSetting in status.
+D  - Show in Dashboard
+D - create job
+CHECKED, Temp target stays consistent even after devicestatus update..
+
+
+- Fill Status with all the data, also last bolus etc, also online secanario?
+      - which other treatments are important, profiles
+
+- Implement Profile with duration? (AAPS modification, and event modification on safeloop)
+
+- Use Status settings, to make calculation of Meal carbs, etc not profilesettings.
+ > CorrectionCalc etc... remove profiles everywhere.
+
+- check how XX% profile work, devicestatus?
+- In Case of Profile Treatment, check percentage, and update current status
+ - ProfileSwitch event (need to find payload)
+   - Profile settings are always 100%, 
+ - Received by Event as answer, parse %
+ - "ActiveProfile": "Profile3(75%)" in Devicestatus, update local logic
+- ProfileTreatmenthandler
+-  Profile %
+- clean up direct profiles usage in slave app, activedeferred controller, etc, everything will be remoted by master
+- s4 device package erros
+- Multiple devicestatus sent?, need to check when aaps decides to send to nightscout
+- Last carb concept not working, have to check into it, probably just save instead of execute
+- streamline integration via bus
+- getProfiles from service
+- Streamline, revis aapstaskresult
+- think: Do I need absorption etc? Or just use them to adjust current status
+	- Do Basals, and SMB
+    - Only need to spawn, SMB bolus correction and basal stuff.
+BUG: Not receive food updates in master mode, or sending?
+- backend receiver, handle Event, analyse, execute etc
+- replace Event.save through execute everywhere
+- order rid desc
+- Revise heavy event loading during boot
+- what to do with events from Master itself, is lifecycle ok?
+- verify delivery when out of reach, for 2 minutes, up to 4
+- put eventbus on hold, when onpause
+- foreground notification not showing stuff
+- EventResult to slave, with notification
+- Execute transactions on master
+- eliminate Event.cs save, evt.transaction.evt workaround
+- Send Care activities to master, check if received.
+- Food can't be synced, only directly through NS
+- Delta oin Status is 0, which is false might be right after all
+- Test normal devicestatus data flow, to proof actual approach
+- find solution to sync 
+- if not master load profiles & status current from FS
+- foodshandler not done?
+- Send DataSourceUpdate in Master DevicestatusHandler and other foods, profiles.. Interface with Android realm?
+- replace eventbus, with sl.bus
+- revise data update events
+- remove timertick
+- FOODS PROFILES Backend Cloudf
+- Hide master Mode, only add it as optional tab 
+- Communicate with AAPS through intents
+- Fake SGV's on UAT in master mode, to trigger AAPS
+	- Make real UAT env.
+
+- Generalize Parse or fetch
+- Integrate Event updates from slave to master
+- Move liteDB, do sqite solution
+- Kill ldb
+- hot tab into firestore for eventfragment
+- Intergrate communication channel from fmsservice to backendservices
+
+
+	^(?!(WifiMulticast|WifiHW|MtpService|PushClient|Tethering|SensorService|WifiStateMachine|hawaii.hwcomposer|AnyDo|PowerManagerService|Monitor|IconMerger|InputMethodManager|SignalClusterView_dual|StatusBar.NetworkController_dual|LocationManagerService|Provider|SurfaceTextureClient|ImageLoader|dalvikvm|OpenGLRenderer|skia|AbsListView|MediaPlayer|AudioManager|VelocityTracker|Drv|Jpeg|CdpDrv|IspDrv|TpipeDrv|iio|ImgScaler|IMG_MMU|ResMgrDrv|JpgDecComp|JpgDecPipe|mHalJpgDec|PipeMgstatrDrv|mHalJpgParser|jdwp|libEGL|Zygote|Trace|InputEventReceiver|SpannableStringBuilder|IInputConnectionWrapper|MotionRecognitionManager|LoadedApk|Settings|PhoneWindow|Choreographer|v_galz|SensorManager|Sensors|GC|LockPatternUtils|STATUSBAR*|SignalStrength|STATUSBAR-BatteryController|BatteryService|STATUSBAR-PhoneStatusBar|WifiP2pStateTracker|Watchdog|AlarmManager|BatteryStatsImpl|STATUSBAR-Clock)).*$ISF
+
+########################################################################
+#### TODO ##############################################################
+########################################################################
+########################################################################
+- synchronize profiles centrally, on main activity, and dispatch to the rest, to avoid making .get() everywhere
+DirectAAPS
+DONE - uploaderbattery missing, etc.
+- Delta = 0, is when he compares last to self which received newly.
+ > need identifications per status, to dissociate, also because of newdevicestatus in array, are copies, i think
+- What about mutliples new devicesstatus, need to know what's happening, have examples at 22/08 4:32:33
+
+FetcherJob, to keep master & slave up2date, or after boot?
+DONE - Wakelock problem
+DONE - Multiple dialog
+DONE- Wrong deferred to string
+
+SGV and other meta in local history, for speed of graph?
+TEST, Check how profile manager is being handled, updated through treatment or explicit event?
+too many updates when starting up, everything blinks?? too much? iloogical, bug?
+Boot start
+DONE, Fake bug ActiveDeferred, starts witout lastbolus and lastcarbs.
+DONE - Get Uploader working again
+SEEMS OK - Expert to Master mode, error during unregister eventlistener, not a valid handle?
+DONE - Multiple updates of basal, evnts in uat, at least
+DONE- activeDeferred, getBasal as Deferred, where?
+- treatmentFragment controllers, update to this latest EventUpdate logic.
+
+- ouble psts bug. Post on nightscout, get's catched, event created, then reposted?
+postNoteToNS, when transaction? Treatments will come in, before Event is finished.. is it already consumed?
+
+EventCorrection, how to consume AAPS autonomnous bolus decisions
+WHERE is SYNC enteredby comming from? Kill all android safeloop aps, migrate to new directapps
+WATCH: - synced on events only, when consumed or created (but some do not come back, like pump when no nightscout)?
+WATCH: - consume in treatments
+WATCH: - author is patric, just because it is spawned locally
+implement workingnightscout, set to true after test.
+
+last in devicestatushandler is not real last, need to created < ..
+
+(- sgv logic)
+- openAPS online again: {"eventType":"OpenAPS Offline","duration":0,"created_at":"2019-08-07T18:58:14Z","enteredBy":"openaps:\/\/AndroidAPS","NSCLIENT_ID":1565204294781,"mills":1565204294000,"_id":1565204294781},delta=false)
++ eventType= Profile Switch, profileJson has data, profile has active profile
+
+TEST: Enacted Create the enacted values
+Graph needs to be faster
+
+
+WATCH (ID STUFF), when newly deployed to importer: click on lastbolus & lastcarbs not working
+
+---
+normalize context information keys, in one class. "bolus", etc..
+eventsyncer, add more realtime syncs, issuebolus has been done
+make synced data blink
+--
+
+Delta still not right, need solution
+
+graph has problems, with tapping etc.. also slow? TUERG.
+overlapping, a lot of ebolus rectangles, because all status contain data.
+current may contain not active tbasal or basal, uintul newly loaded, for seconds.
+
+Always catch minimum 2 device statuses? to reliably calculate delta?
+delta is wrong, when data skipped?
+
+TEST LASTBOLUS && EBOLUS CLICK ETc..
+WATCH & TEST: Don't listen to firestore, from main activity, get data from backend, and sync, with load local. Others might stack up.
+WATCH: Chart adaption
+
+ 
+remove all nightscout stuff which is not relevant, totally base on event.
+
+DatManager, implement proper staleness logic.
+
+Observe events in protocol too, let listener run in backgroundservice?
+Use firestore events, to update, cage, sage, iage, etc, might even observe, events to update, need architecture/design
+Update graph, based on event data, maybe observe?
+
+
+BUG: need to add answered from sent, caus delviered didn't show up once. then only emit delivered, when state is sent.
+
+implement synced, with published, saved.. in ormbase.
+Feature: Event, and Transaction, maybe increase logging with json now.. instread of \n
+
+TEST: Meal bolus entered two times into nightscout? publish, sends them two times, need find solution to control it.
+
+
+FEATURE: nightscout treatments, if SLID set, don't, if not, use local event.nsid to import new treatments, like careportal stuff
+FEATURE: Need solution, to migrate profile settings, hourly settings & fooditems.
+FEATURE: Import 
+
+TEST: When doing meal bolus, and no insulin needed, not job, and transaction empty, but executed anyways?
+
+
+
+LATER: firestore works, replace Nightscout caching workaround.
+LATER: port logging to ldb?
+
+ridiculous : CorrectionCalculator(14520): Calculating corrections with data age (22h)
+
+Add check when timeout is raised, if we not already went to final states? Had debugger on, timeout came, but thing already finished?
+
+LATER MAYBE TODO Friday: save nstreatments, look for lastbolus etc from there, also save new treatment directly when received, then resync directly dataupdate.
+-> after treatment change, sync treatments gennerally, when synced with new data, send data update
+-> Last bolus not found in protocol -> Due to timeslot time distance, what now?
+
+TEST
+Only with SMS, I guess: progress, timeout, doesn't dissapear, also timer coinutes? only discarded one state?.
+
+WATCH progress notificaiton still dissappears
+WATCH insulin req, detected, is not reliable, doesn't recalc all the time? And if, why is it sometimes wrong? it isn't when you tab, just on dashboard it is.
+WATCH error on basal, dashbnoard, tab, double open, or crash 
+WATCH: EBolus Dialog, no Additonal or sms commands data.
+WATCH: ebasal button
+
+when suspending loop, basal cancelation, is not shown, problem on nightscout site? but should be detected through treatment analysis, was it the query problem?
+
+Android AAPS, need to hook to to bluetooth on and of, to restarted listener.
+Android AAPS service, accept statement exception, when bluetooth of. need to restart when bluetooth comes backup    //https://stackoverflow.com/questions/24888023/how-to-detect-bluetooth-state-change-using-a-broadcast-receiver
+
+Change protocol, to more indepth insights, with jobs and state, etc.
+debug page
+
+implement delivery feedback, and rely on it, to make assumption on execution
+
+WATCH:progress notificaiton keeps dissapearing
+WATCH: bgheader does create new transaction when simple load
+WATCH: check teacher mode, when bloodglucose is old
+
+BIG CONCEPTS
+
+MetaProfiles
+Redo transaction handling with sqlite and statamachine
+Alarm of some kind, make alarm fragment or dialog
+Firebase, check androidaps to see potential integration
+New 
+-----------------------------
+
+IDEAS----
+Stability index like : MAX stability when IOB=0 & COB =0, and less if those rise.. helps to decide when to give something
+964992
+
+BUGS ----
+lastcarbs was null in activeDeferredcontroller, getData().lastCarbs
+Add dupliate datapoint, bootin lg g3 from scratch.
+Yesterday, bolus & extended bolsu didn't add up to total insulin dose.
+
+FEATURE----
+Auto disconnect, then allow preconnect feature, when instructions dialog comes up or similar
+Work on ebolsu&basal representation on graph
+switch to state machine and sqlite solution for aapscommands
+split openaps, and analytics? make openaps opinion pretty, fragment, or dialog?
+
+Block activity when not setup for it. utils.checkNS & have AAPS etc..use toasts?
+Colorize through attentionlevel dialog callouts
+Carbs on board, should be considered during carbdown correction
+Show how much TBasal is over normal Basal (see what openaps does)
+profile change, push it to aaps
+nightscout can't save  changes somehow? it is not cookies, it is something else
+
+------------------------------------------------------------------------
+WATCH -----
+3) Verify error list, and reduce bugs
+
+checkstatus on aapscommandservice, not canceling messages, even after 30 continues, to confirm
+navigationbar, item not selected, when tapped.
+backend busy problem is back
+Mainactivity, 425, Activity I think is disposed, after long time, try to tkill activity aand see where dataupate comes, from, maybe unregister not done?
+not sur that eventual BG is the right one to use.. had 200 now, when other said much lower (was it cobprediction only, i use?)
+error with busy, check logfiles
+Problem with busy again, received timeout, on second confirmation, and then I think it was busy
+-----------
+
+REAL: 0.5 extended bolus limit
+
+progress bar on mainactivity, seems useless, doesn't reflect whaqt's going on
+insulin req, callout not full width
+when pumpandPhon stuff, was red, font=white, when not red, font stil white.
+lazy fragments, feed them data update on add
+Chart, is always update 2 date, need to fill front gaps
+Last Basal & EBolus
+TreatmentAnalyser, Had error during treatments analysis
+BG Service uses, dbConnection, which can be killed by mainactivity, no but maybe restart of service, and mainactivity did the init, but now doesn??
+> Fixed by reiniiting onStart service..
+
+##### LATER ##############################
+
+OPERATION FAILED, when tap, open app with notifications fragment.
+green color on recent trend, if right direction
+
+// TEST '########################################################
+test: sync with two deviecs, real sms?
+last bolus not working (becauseo f type?)
+check & finished callout for recommendation, add nivoke to correctioncalc, with source=engine.
+check if bg is prefilled when valid bg is available
+Need absolutetely to post carbs as meal, as OAPS considers them
+PUMP BUGS##################################
+
+basal, 250%, operation failed, but infach succeded, but only with 250.
+extended bolus fails often
+
+OPENAPS Related:
+
+openaps age, or looping, show in dashboard
+notifications, sound persistence review.
+
+LATER
+
+check & prompt for sms rights
+sqlite backend
+add toollinks, to stack, so back doesn't exit
+what do with feedbackwindow
+NS Note saving
+
+
+Feedback implementation and finalization
+close feedback on click
+
+#######################################################
+Other #################################################
+Androidaps draining battery
+
+#######################################################
+RELEASE TESTS #########################################
+
+OK : BOOT LAUNCH 
+OK : Url not set, in backgroundservice notification
+OK : Tested in simulation, positive notification work, with sound
+OK : Sync food
+OK : Recurring polling
+
+
+#########################################################################
+DONE ####################################################################
+consumeTreatments, need to implement call logic, and followupaction
+
+direct aaps
+- MasterFragment, read db at masterfragment, listen to update and refresh
+- Master needs to do an initial import, on Profiles & food
+- Migrate different existing
+? DeviceStatus delta=true,devicestatuses=[{"_id":"5d4c8566434823000469557c","device":"openaps:\/\/unknown Phh-Treble with GApps","openaps":{"suggested":{"temp":"absolute","bg":169,"tick":-10,"eventualBG":106,"insulinReq":0,"deliverAt":"2019-08-08T20:25:57.372Z","sensitivityRatio":1,"predBGs":{"IOB":[169,160,151,142,135,128,121,116,111,106,103,100,98,95,93,91,89,88,86,84,83,81,80,79,78,77,76,75,74,73,72,72,71,70,70,70,69,69,68,68,68,68,67],"ZT":[169,166,163,160,157,154,151,149,146,144,141,139,137,135,133,131,129,128,127,125,124,123,122,121,121,120,119,119,118,118,118,118,118,118,118,118,118,118,118,119,119,119,120,120,121,121,122,122],"moment":"2019-08-08T20:25:57.000Z"},"COB":0,"IOB":0.782,"reason":"COB: 0, Dev: 0, BGI: -3, ISF: 80, CR: 27, Target: 110, minPredBG 93, minGuardBG 67, IOBpredBG 67; minGuardBG 67<70","duration":120,"rate":0,"timestamp":"2019-08-08T20:25:57Z","moment":"2019-08-08T20:25:57.000Z"},"iob":{"iob":0.782,"basaliob":-0.024,"activity":0.0076,"time":"2019-08-08T20:25:57Z","timestamp":"2019-08-08T20:25:57Z","moment":"2019-08-08T20:25:57.000Z"}},"created_at":"2019-08-08T20:25:57Z","NSCLIENT_ID":1565295957551,"mills":1565295957000,"uploader":{"battery":89,"value":89,"display":"89%","level":75}}]
+? SGV  sgvs=[{"mgdl":169,"mills":1565295946000,"device":"AndroidAPS-DexcomG6","direction":"Flat","scaled":169}],delta=true
++ received new profile: {"_id":"5ced795169a9ad000449483c","defaultProfile":"Profile1","store":{"Profile1":{"dia":"5","carbratio":[{"time":"00:00","value":"30","timeAsSeconds":"0"},{"time":"06:00","value":"27","timeAsSeconds":"21600"},{"time":"08:00","value":"29","timeAsSeconds":"28800"},{"time":"11:00","value":"32","timeAsSeconds":"39600"},{"time":"15:00","value":"28","timeAsSeconds":"54000"},{"time":"17:00","value":"29","timeAsSeconds":"61200"}],"carbs_hr":"25","delay":"20","sens":[{"time":"00:00","value":"185","timeAsSeconds":"0"},{"time":"15:30","value":"150","timeAsSeconds":"55800"},{"time":"18:00","value":"185","timeAsSeconds":"64800"},{"time":"20:00","value":"100","timeAsSeconds":"72000"},{"time":"23:00","value":"185","timeAsSeconds":"82800"}],"timezone":"UTC","basal":[{"time":"00:00","value":"0.16","timeAsSeconds":"0"},{"time":"01:00","value":"0.06","timeAsSeconds":"3600"},{"time":"03:00","value":"0.02","timeAsSeconds":"10800"},{"time":"06:00","value":"0.08","timeAsSeconds":"21600"},{"time":"07:00","value":"0.08","timeAsSeconds":"25200"},{"time":"15:00","value":"0.24","timeAsSeconds":"54000"},{"time":"17:00","value":"0.18","timeAsSeconds":"61200"},{"time":"20:00","value":"0.15","timeAsSeconds":"72000"},{"time":"23:00","value":"0.23","timeAsSeconds":"82800"}],"target_low":[{"time":"00:00","value":"95","timeAsSeconds":"0"},{"time":"08:00","value":"110","timeAsSeconds":"28800"},{"time":"18:00","value":"100","timeAsSeconds":"64800"},{"time":"22:00","value":"110","timeAsSeconds":"79200"},{"time":"23:00","value":"110","timeAsSeconds":"82800"}],"target_high":[{"time":"00:00","value":"105","timeAsSeconds":"0"},{"time":"08:00","value":"115","timeAsSeconds":"28800"},{"time":"18:00","value":"115","timeAsSeconds":"64800"},{"time":"22:00","value":"115","timeAsSeconds":"79200"},{"time":"23:00","value":"115","timeAsSeconds":"82800"}],"startDate":"1970-01-01T00:00:00.000Z","units":"mg\/dl"}},"startDate":"2019-05-28T18:08:00.000Z","mills":"1559066880000","units":"mg\/dl","created_at":"2019-04-13T13:06:10.037Z"},delta=true)
+
+- eventupdate in activeDefered, and everywhere else, where necessary, prepared in dviewcontroller
+
+
+Import NS treatment bolus,f rom openaps
+wakelock release?
+Filter Event list by source (Filter aps)
+MealDialog, job has no command, probably not a right createNew call?
+Mealdialog, scrollview not working
+EventFood.cs, no addJobs???, how do we get an empty job then?
+delete all documents, to reset version, 
+add list for technical logs
+decouple profilesetting evaluation from status entry
+make safety filter.. not to execute event.id several times... in startifavailable
+EventManager.execute()
+Need to localtime in eventfragment adapter.
+24hour exception on basal, fixed
+filter treatments with wrong date
+EVENT, add MID? Source idenfitier, APS, HUMAN, etc.
+Is fetcher called twice?
+Data fetcher loading all the time, integrate fetcher, with dataupdate init etc.. as most will keep it that, way without cloud
+WATCH TEST: default basal, when no t set in fetcher
+basal etc, on main screen does not correspond devicestatus data
+basal from profile, has weird duration.
+profilesetting, matching buggy, 
+bluetooth disable not disabling communication instance sometimes
+need to preload things, and need to subscribe to events etc, to get updates, when i do local cache searches?
+Throttle profile update
+settings misslabels
+Exception: L:DataListener( 6368): Had error during datadispatch from store (Index (zero based) must be greater than or equal to zero and less than the size of the argument list.)
+direction arrows
+progress : 26, don't have last fetch date?, because of progress.
+add mobile device id, 
+Only execute transactions from the own device.
+move foodfetcher to firestore.
+Kill db.cs, ldb, just keep log.db interface
+move everything to DateTimeOffset
+how to get the carbs to nightscout.
+integrate profilemanager with datamanager
+add optional NS payload to event, in case it will be synced with NS
+TEST: NS Upload
+Basic careportal, with basic administrative functions, site change, sensor..
+- pump site change
+- insulin change
+- sensor change
+- bg finger
+- battery change
+ldb not saving Event?
+firestore not using my ids
+id from ormbase is not take over, there for no my id
+protocol, details, hanging
+Fixed and tried all treatment functions
+fixed with hack of protocol not found
+->Check syncing, of bolus or meals.
+wipe all tables when UAT switching
+ebolus no actions in instruction dialog
+Bolus treatment, has no precalced data to show in flipbox, or actions
+eBolus "1iu over hh" in text
+cancel tbasal, no action or instructions
+uat relay
+wakelock on datafetcher
+Make seperate tab, for all data source related, uat, ns, etc.
+Exception during sms communciator, answered during finished state?
+auto sync food, every once in a while
+multiprofile support
+fixed settings visibility of inputs in regards to bluetooth
+updates are dissapearing
+bluetooth conenction timeout?
+settings, add string for aaps bluetooth address.
+make UAT for Bluetooth
+switch communicators
+Notifications
+- PROGRESS needs to be canceled
+- Remove successfull after while?
+- OK - Check sound?
+- Check if tap to see details works.
+EVENTS, when transaction is done, need to sync, with final result.
+save eventid in transaction or vice versa?
+remote event property, to add to transaction, for updates and linking. EVENT<->TRANSACTION (.. decouple saving event from instructions, but transaction persistingn)
+Update Event dialog, to reflect more indepth data, like delivered etc.
+no flipbox content on instructiondialgo
+add unit testing for getProgress
+implement confirmation statemachine
+continue on stalling callback, pardigm,
+use statemachines for SMS Sending
+breakpoints on save state, and state function callback, to see who is called first.
+save transactions and job, changes, but where in state change callbacks?
+progress method?
+test for transactionspooler
+integrate transactions spooler
+send ASPResult, when spooler done
+solve how to update notification, when job is jot available, for description, in notification
+run transactionspooler in thread, how to find out if thread is done..... NOT DOING IT, Managing the asyn background stuff, would lead to busy wait, doing it in main function.
+check dialogs, since we now depend on transaction, not old scheme
+tests for transactions
+implement fake sms communicator
+implement unittests
+need to ask for sms and storage access.
+doesn't sync, protocol (Storage aaccess, permissions not?)
+add icons to the navbar
+twice back to exit
+Make insulin bolus, more secure.. Gadve 1iu which was nuts.. came from 01 equated to 1.0, should check syntax
+Make eBolus dialog
+Make Temporary Basal Dialog
+tap on info bullt like basal =,, to zero basal, need to make dialog
+UAT sandbox, with updated settings
+in bubble dialogs, all titles seem to be insulin treatment, need to adjust
+make all bgheader data green, yellow, red, when good bad etc, directions
+IDEA: Show all insuling related bubbles anyway on dashboard (No eBolus, Tap, create eb)
+tap on info bullets like "Ebolsu 5 1.hours", to cancel it
+format label in protocol, and context
+tap on info bullet like tbasal
+tap on last bolus, find who did it
+tap on last carbs, show dialog of protocol, with details.
+Channel Notifications, give proper names..
+Teacher mode
+ - Create TeacherFragment
+ - Add teacher mode setting
+ - Add options for switch
+ - Simplify food carb dialog for teachermode
+progressbar not working
+Don't make insulin req, if too mich iob.
+skip lags in chart, not a 0 value
+when loop is enabled, setcallout(null)
+in chart, g, is always shown
+show all metadata on frontscreen
+LoadCurrent, make it thread oriented, therefore, need to catch an stop propagating dataupdate
+check update attention stuff frequence.
+loop controller doesn't recognize warning, and saysits active
+tapping on insulin requirement, crashes app
+Restsharp error, when no internet, too many errors, reduce "Received sync error during.." Had restsharp error, "couldn't reschedule next fetchtime'"
+openaps opinion is not visible yet
+When receiving SMS through SMS system not ibot, ibot reposts old notification
+No bullets in Oxyplot anymore
+Sync food, seems to block
+Notification BLABLAL      BAL
+show transaction result as toast
+No feedback when giving carbs, no insulin neede, also on hypo snack, nobody knows if it is done.. use notifications?
+reset inout after stopinsulin button hit..
+JobTransaction description bug, notification shows stop Ebolus, instead of general descripion.
+stopall insulin
+whie are fragments not getting immediate current data, eventhough the update is going on uin the background, but takes time, need immediate loading
+> it was the init statement which was sometimes in init, and ignored
+stopallinsulin description bug, was description of first job
+bug on button, treatments.. click on random butt, he thinks value is presnt, and tries to parse.
+debug logging switch not working?
+food absorption speed in carbs
+loading too many treatments, actually, had 600, on the first simulator run
+start stop loop not working on treatments, not initial state
+fragment state bug
+initial notification "Enabling loop, stalled, then executed" but it is stil there, + the enabling loop success notification
+communciation staling going on, even when success message came
+On lose focus, on url, it is not saved or analayzed... when tapping on something else.
+RangeColorAxis
+check which profile he uses now, as i added a new one
+on new install, have timeindex=0, multiple insert, exception, in getSeries (no storage access, no datea?)
+liquid fit, 1 pieces, equaled to 1g carb, should be 12, 13
+chart testing - Show bolus & gram in Graphic
+Basal Info & other stuff, visible during start on dashnoard, need to start invisible
+put lows and highs in settings
+Release mode, keeps initiaizing, and data sync doesn't work either
+openaps opinion opened serveral times?
+Sound alert on notificaiton in general? Sounds, etc?
+Add metaprofile to datapoint
+use colors to show which event one are good or bad
+Show Notification badge, if new unread treatment shows up.
+And last not seen notification badge
+statelabels of event, to proper text
+visual feedback, when unlock, to show that date is reevaluated, and not the same valuie ass 10hours before
+log list checkboxds to filter.
+make debug loglevel switchable
+openaps explanation in app somewhere
+Make callout round, in dialogs
+attention bubble in eventreport
+only open app, on userpresent, if not already on screen
+if simuale sms, don't post to nightscout
+Don't fetch data if not url set, recover setAlarm when url is set
+padding smaller too on basal active defferecd.
+second degree delta from db
+Make fonts or padding smaller, as numbers are cut depending on device
+make logs and notifications using attention levels
+make callout round, and add alert levels, with color, and cohere
+SENS, CARB/IU not udpated, eventhough not aps  related
+Make Number input keyboard on phonenumber settings page
+LOGS. All is error type
+Lineage OS on LG3
+Redo Count Badges
+TEST MERGE
+basal remaining time wrong, no localtime?
+hide metaprofiles, but not in debug
+Base basal profile cannot be found, in treatment controller?
+TimeIndex approach, leads to holes.
+Backfill sqlite, with datapoints, also use as lookup?
+TREATMENTANALYZER !!last carbs not being udpated.
+make lazyloading for fragments
+settings start on boot
+testunlock, testboot, done..
+boot launch first alert, whole thing is outatd
+When activating polling, if true, then launch first datafetch, so alarm is getting set again
+fetching new data on start, after that, empty notification...
+instructions, not down or up correcting, eventhought BG entered
+check for Network, maybe before sending sms put airplane mode on, and see logs result, which is empty, debzug it from backend
+There is atreatment in progress, when doesn't get the SMS back from AAPS.. it is failed though, log enries are incomplete too (no log)
+> SIMULATE THIS, CHECK if there is feebdack now, just switch of aaps phone
+settings syncing toast feedbcak
+ROLLBACK SERVIce, do it intent style, it is simpler now, unbind service exception when hitten the power button on samsung
+iob cob missing, 
+input manually keyboard value on adjustment, doesn not recalc
+Fire ns sync explictely through stetings
+HYPO SNACKS, sync and dialog
+nullpointer on dialog, when bolus
+CARBS menu, also allow 0 insulin posts, but only NS
+move note posting to later stage, after transaction done,
+ERROR, MAINACTIVITY KILLS DB connection, when backgrounding, and backgroundservice crashes sqlite
+basic settings:
+> NAME
+> NS URL
+> NS SECRET
+> POLLING ENABLED
+> OPEN WHEN UNLCOKED
+add recommendation callout on dashboard & Correction calculator fragment, on demand & No´tification?
+if have BG, then prefill, adjustment, for correction and meal
+CARB or SNACK change total insulin bolus value when proposed
+NSTreatmentManager, save event, and check if it can be validated
+- Would need to repost it, if completed..hook JOB outcome to posting to NS.
+launch  treatment sync, when unknown SMS received
+SMS Debugging, automated responses
+Review qualification of data, how basal, t basal etc are structured...
+datafetcherjob, revise logic
+enrich datapoints, migrate
+db connection as object
+wipe tables before laoding profiles
+treatments to database?
+centralize DB, it is now all over the place
+move to datapoints: DATAUPDATE object, no payload sending anymore
+eliminate transactionid and replace with it guiid
+green colors if alrigh
+move logs to sqlite
+update minutes counter eventhough there is no new data
+foregroundservice for whole app (downloader, data)
+open on unlock
+can get negative bolus
+error in bolus calculator, seems to take the plage before acutal one
+Confirmation popup
+load data from local, if activity didn't get it, when phone slept?
+problem on real phone
+unload json thru task
+reload from disk data, listener is not there, message is dropped
+need besser injector, backendreceiver is nto compliant with datast
+protected double? calculateUpCorrection() replace Stale with isOpenAPS Stale
+no realupcorrection wrong
+log.e
+Strike BG when old
+Scrollview on DashBoard, Treatments, Settings
+Log turnover
+Deselect bottomNavigationitem, when in other menu
+log pretty print fixed for 100ns
+fetching food needs to run in background thread, i think
+initial title not set right
+BG Prediction missing
+Put nightscout in UAT mode too, fallback to safe.heaven..
+
+
+
+
+        /*
+         * curl -s -g 'http://localhost:1337/api/v1/times/2015-04/T{13..18}:{00..15}'.json'?find[sgv][$gte]=120' | json -a dateString sgv
+            curl -s -g 'http://localhost:1337/api/v1/times/20{14..15}-04/T{13..18}:{00..15}'.json'?find[sgv][$gte]=120' | json -a dateString sgv
+            curl -s -g 'http://localhost:1337/api/v1/times/20{14..15}/T{13..18}:{00..15}'.json'?find[sgv][$gte]=120' | json -a dateString sgv
+*/
+
+
+####  SMS Debugging ###############################################
+To start  min reply with code ABC
+delivered successfully
+/// ##############################################################
+Base COLORS:
+
+### WISHLIST:  #########################################################
+phone schedule
+fast reboot
+Powerbank, and cable to charge
+Upload app to my s8
+Upload app to lg, and set up as production, phone number, simulate off
+
+########################################################################
+### BIZ ################################################################
+########################################################################
+
+DOMAIN: Check if other ideas exist safeloop, is .com not available: DEFTLOOP, ABLELOOP
+- Safeloop.org is good, as it implies it is also about consulting, and teaching, not only product name
+LOGO: Have a set to chose from, use online tool to create logo for wix
+
+########################################################################
+### FIREBASE ###########################################################
+When no data is coming, we are have no accurate basal or profilesetting, when data is old, it is old profilesetting
+AAPS: 
+Integrate firestore via DBAccessReceiver.java
+How to Android Studio: https://firebase.google.com/docs/android/setup
+
+Xamarin:
+Get started with firestore and new plugin: https://github.com/f-miyu/Plugin.CloudFirestore
+Implement Events with it
+
+
+
+
+
+firebase firestore:delete --project=safeloopapp --all-collections
+Enable disable debug https://firebase.google.com/docs/analytics/debugview

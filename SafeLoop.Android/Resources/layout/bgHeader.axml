@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:layout_gravity="top">
+
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_gravity="top">
+        <LinearLayout
+            android:layout_weight = "1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            style="@style/dashbubble"
+            android:id="@+id/dbBGBox">
+            <TextView
+                android:text="BG N/A"
+                android:textAppearance="@style/TextAppearance.Large"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:id="@+id/dbBG" />
+            <TextView
+                android:text=""
+                android:textAppearance="@style/TextAppearance.Small"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:id="@+id/textView1" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_weight = "1"
+            android:orientation="horizontal"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:visibility="gone"
+            style="@style/dashbubble"
+            android:id="@+id/dbDeltaBox">
+            <TextView
+                android:textAppearance="@style/TextAppearance.Large"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:id="@+id/dbDelta"/>
+            <TextView
+                android:text="-"
+                android:textAppearance="@style/TextAppearance.Large"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:id="@+id/dbDeltaArrow" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_weight = "1"
+            android:orientation="horizontal"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            style="@style/dashbubble"
+            android:id="@+id/dbAgeBox">
+            <TextView
+                android:text="Age N/A"
+                android:textAppearance="@style/TextAppearance.Large"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/dbDataAge"
+                android:layout_gravity="bottom" />
+            <TextView
+                android:text=""
+                android:textAppearance="@style/TextAppearance.Small"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:id="@+id/dbDataAgeUnit" />
+        </LinearLayout>
+    </LinearLayout>
+
+
+</LinearLayout>

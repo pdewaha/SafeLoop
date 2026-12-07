@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="15dp">
+
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAppearance="?android:attr/textAppearanceMedium"
+        style="@style/iBotTitle"
+        android:layout_margin="0dp"
+        android:paddingBottom="15dp"
+        android:paddingTop="15dp"
+        android:text="Care activities" />
+
+    <CheckBox
+        android:id="@+id/careBatteryChange"
+        android:layout_margin="10dp"
+        android:textAppearance="@style/TextAppearance.Medium"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Pump battery change" />
+
+    <CheckBox
+        android:id="@+id/careInsulinChange"
+        android:layout_margin="10dp"
+        android:textAppearance="@style/TextAppearance.Medium"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Insulin change" />
+
+    <CheckBox
+        android:id="@+id/careCanulaChange"
+        android:layout_margin="10dp"
+        android:textAppearance="@style/TextAppearance.Medium"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Canula change" />
+
+    <CheckBox
+        android:id="@+id/careSensorChange"
+        android:layout_margin="10dp"
+        android:textAppearance="@style/TextAppearance.Medium"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="CGM sensor change" />
+
+    <Button
+        android:layout_margin="15dp"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:id="@+id/careSaveButton"
+        android:text="Save"
+        android:layout_gravity="right"
+        android:layout_weight="0"
+        style="@style/iBotButton"/>
+
+</LinearLayout>

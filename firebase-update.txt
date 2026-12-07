@@ -1,0 +1,7 @@
+ powershell.exe -ExecutionPolicy Unrestricted
+firebase firestore:delete --all-collections --project safeloopuat
+
+https://medium.com/firebase-developers/migrate-your-firebase-cloud-functions-to-node-js-10-d9c677933ee
+
+firebase update https://flaviocopes.com/update-npm-dependencies/
+firebase deploy --project safeloopuat

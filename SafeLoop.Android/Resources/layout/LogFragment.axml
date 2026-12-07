@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent">
+    <LinearLayout
+                   
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:paddingTop="5dp"        
+        android:layout_margin="10dp"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/BGNeutral">
+
+        <CheckBox
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:id="@+id/logFilterCommunication"    
+            android:checked="true"
+            android:text = "Communication"/>
+
+        <CheckBox
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:id="@+id/logFilterErrors"    
+            android:checked="true"
+            android:text = "Errors"/>
+
+
+        <CheckBox
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:id="@+id/logFilterWarnings"    
+            android:checked="true"
+            android:text = "Warning"/>
+
+    </LinearLayout>
+
+      <LinearLayout
+                   
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:paddingTop="5dp"        
+        android:layout_margin="10dp"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/BGNeutral">
+
+        
+
+        <CheckBox
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:id="@+id/logFilterInfo"    
+            android:checked="true"
+            android:text = "Info"/>
+
+        <CheckBox
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:id="@+id/logFilterTrace"    
+            android:checked="false"
+            android:text = "Trace"/>
+        <CheckBox
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:id="@+id/logFilterDebug"    
+            android:checked="false"
+            android:text = "Debug"/>
+    </LinearLayout>
+     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/errorLogRefresh"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+  <ListView
+      android:layout_width="match_parent"
+      android:layout_height="match_parent" 
+      android:id = "@+id/LogView" />
+     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+</LinearLayout>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="progressOk">#2ABB9B</color>
+
+  <color name="BGNeutral">#9E9E9E</color>
+  <color name="BGOk">#4CAF50</color>
+  <color name="BGWarning">#FFC107</color>
+  <color name="BGAlert">#F44336</color>
+
+  <color name="TextBGNone">#888888</color>
+  <color name="TextBGNeutral">#000000</color>
+  <color name="TextBGOk">#FFFFFF</color>
+  <color name="TextBGWarning">#FFFFFF</color>
+  <color name="TextBGAlert">#FFFFFF</color>
+
+
+  <color name="lightText">#888888</color>
+  
+  <color name="warning">#AAAA00</color>
+  <color name="splash_background">#FFFFFF</color>
+  <color name="alert">#AA0000</color>
+  <color name="colorPrimary">#2c3e50</color>
+  <color name="colorPrimaryDark">#1B3147</color>
+  <color name="colorAccent">#3498db</color>
+  <color name="invertedColor">#FFFFFF</color>
+  <color name="feedbackBackground">#2ABB9B</color>
+</resources>

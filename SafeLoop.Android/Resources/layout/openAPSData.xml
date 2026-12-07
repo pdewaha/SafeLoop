@@ -1,0 +1,187 @@
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:id="@+id/tableLayout1"
+    android:layout_weight="1"
+    android:layout_gravity="top">
+    <TableLayout
+        android:minWidth="25px"
+        android:minHeight="25px"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/tableLayout1"
+        android:layout_weight="0">
+        <TableRow
+            android:layout_marginBottom="10dp"
+            android:layout_marginTop="10dp">
+
+            <TextView
+                android:text="Analytics"
+                android:textAppearance="@style/TextAppearance.Medium"
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"
+                android:id="@+id/DBAnalyticsTitle"
+                android:layout_gravity="center_vertical|left"/>
+			<TextView
+				android:minWidth="30px"
+				android:minHeight="30px"
+				xmlns="http://schemas.android.com/apk/res/android"
+				android:id="@+id/textView2" />
+			<TextView
+				android:minWidth="30px"
+				android:minHeight="30px"
+				xmlns="http://schemas.android.com/apk/res/android"
+				android:id="@+id/textView3" />
+            <!--
+                        <ImageView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:src="@drawable/redDot"
+                            android:layout_gravity="center_vertical|left"
+                            android:layout_weight="1"
+                            android:id="@+id/dbAnalytics" />
+                        -->
+        </TableRow>
+        <!--
+                <TableRow>
+            <TextView
+                android:text="Profile"
+                android:id="@+id/dbProfileLabel"
+                style="@style/label" />
+            <TextView
+                android:minWidth="30dp"
+                android:text="-"
+                android:id="@+id/dbProfile"
+                style="@style/valueStyle" />
+            <TextView
+                android:text=""
+                android:id="@+id/textView1"
+                style="@style/valueUnit" />
+        </TableRow>
+        -->
+            
+        <TableRow>
+            <TextView
+                android:text="Insulin OB"
+                android:id="@+id/dbIOBLabel"
+                style="@style/label" />
+            <TextView
+                android:minWidth="30dp"
+                android:text="-"
+                android:id="@+id/dbIOB"
+                style="@style/valueStyle" />
+            <TextView
+                android:text="iu"
+                android:id="@+id/textView1"
+                style="@style/valueUnit" />
+        </TableRow>
+        <TableRow>
+            <TextView
+                android:text="Carbs OB"
+                android:id="@+id/dbCOBLabel"
+                style="@style/label" />
+            <TextView
+                android:minWidth="30dp"
+                android:text=" -"
+                android:id="@+id/dbCOB"
+                style="@style/valueStyle" />
+            <TextView
+                android:text="g"
+                android:id="@+id/textView1"
+                style="@style/valueUnit" />
+        </TableRow>
+        <TableRow>
+            <TextView
+                android:text="Insulin deficit"
+                android:id="@+id/dbIUDeficitLabel"
+                style="@style/label" />
+            <TextView
+                android:minWidth="30dp"
+                android:text="-"
+                android:id="@+id/dbIUDeficit"
+                style="@style/valueStyle" />
+            <TextView
+                android:text="iu"
+                android:id="@+id/textView1"
+                style="@style/valueUnit" />
+        </TableRow>
+        <TableRow>
+            <TextView
+                android:text="BG prediction"
+                android:id="@+id/dbBGPredictionLabel"
+                style="@style/label" />
+            <TextView
+                android:minWidth="30dp"
+                android:text="-"
+                android:id="@+id/dbBGPrediction"
+                style="@style/valueStyle" />
+            <TextView
+                android:text="mg/dl"
+                android:id="@+id/textView1"
+                style="@style/valueUnit" />
+        </TableRow>
+        <TableRow>
+            <TextView
+                android:text="AutoSens"
+                android:id="@+id/dbAutoSensLabel"
+                style="@style/label" />
+            <TextView
+                android:minWidth="30dp"
+                android:text="-"
+                android:id="@+id/dbAutoSens"
+                style="@style/valueStyle" />
+            <TextView
+                android:text=""
+                android:id="@+id/textView1"
+                style="@style/valueUnit" />
+        </TableRow>
+        <TableRow>
+            <TextView
+                android:text="Sensitivity"
+                android:id="@+id/dbSensitivityLabel"
+                style="@style/label" />
+            <TextView
+                android:minWidth="30dp"
+                android:text="-"
+                android:id="@+id/dbSensitivity"
+                style="@style/valueStyle" />
+            <TextView
+                android:text=""
+                android:id="@+id/textView1"
+                style="@style/valueUnit" />
+        </TableRow>
+        <TableRow>
+            <TextView
+                android:text="Carb / IU"
+                android:id="@+id/dbCarbPerIULabel"
+                style="@style/label" />
+            <TextView
+                android:minWidth="30dp"
+                android:text="-"
+                android:id="@+id/dbCarbPerIU"
+                style="@style/valueStyle" />
+            <TextView
+                android:text=""
+                android:id="@+id/textView1"
+                style="@style/valueUnit" />
+        </TableRow>
+
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+        <Button                
+            android:layout_span="3"
+            android:layout_marginTop="5dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" 
+            android:layout_gravity="center"
+            android:text="OpenAPS opinion"
+            android:id="@+id/oapsOpinion"/>
+        </TableRow>
+    </TableLayout>
+    
+
+</LinearLayout>

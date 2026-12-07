@@ -1,0 +1,453 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/analytics_card"
+    android:padding="14dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="10dp">
+
+        <TextView
+            style="@style/AnalyticsCardHeader"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="Pump &amp; Consumables" />
+
+        <TextView
+            style="@style/AnalyticsCardSubtitle"
+            android:text="Site &amp; Device Status" />
+    </LinearLayout>
+
+    <!-- Row 1: CAGE & IAGE -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="8dp">
+
+        <LinearLayout
+            android:id="@+id/dbCageTile"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginRight="4dp"
+            android:orientation="vertical"
+            android:background="@drawable/analytics_tile"
+            android:padding="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:id="@+id/dbCageLabel"
+                        style="@style/AnalyticsTileLabel"
+                        android:text="CAGE" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/dbCageAlertBadge"
+                    style="@style/AnalyticsTileAlertBadge" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="bottom"
+                android:paddingLeft="6dp"
+                android:paddingTop="2dp">
+
+                <TextView
+                    android:id="@+id/dbCage"
+                    style="@style/AnalyticsTileValue"
+                    android:text="-" />
+
+                <TextView
+                    android:id="@+id/dbCageUnit"
+                    style="@style/AnalyticsTileUnit"
+                    android:text="hrs" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/dbIageTile"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginLeft="4dp"
+            android:orientation="vertical"
+            android:background="@drawable/analytics_tile"
+            android:padding="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:id="@+id/dbIageLabel"
+                        style="@style/AnalyticsTileLabel"
+                        android:text="IAGE" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/dbIageAlertBadge"
+                    style="@style/AnalyticsTileAlertBadge" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="bottom"
+                android:paddingLeft="6dp"
+                android:paddingTop="2dp">
+
+                <TextView
+                    android:id="@+id/dbIage"
+                    style="@style/AnalyticsTileValue"
+                    android:text="-" />
+
+                <TextView
+                    android:id="@+id/dbIageUnit"
+                    style="@style/AnalyticsTileUnit"
+                    android:text="hrs" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Row 2: SAGE & Bat. age -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="8dp">
+
+        <LinearLayout
+            android:id="@+id/dbSageTile"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginRight="4dp"
+            android:orientation="vertical"
+            android:background="@drawable/analytics_tile"
+            android:padding="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:id="@+id/dbSageLabel"
+                        style="@style/AnalyticsTileLabel"
+                        android:text="SAGE" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/dbSageAlertBadge"
+                    style="@style/AnalyticsTileAlertBadge" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="bottom"
+                android:paddingLeft="6dp"
+                android:paddingTop="2dp">
+
+                <TextView
+                    android:id="@+id/dbSage"
+                    style="@style/AnalyticsTileValue"
+                    android:text="-" />
+
+                <TextView
+                    android:id="@+id/dbSageUnit"
+                    style="@style/AnalyticsTileUnit"
+                    android:text="hrs" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/dbBageTile"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginLeft="4dp"
+            android:orientation="vertical"
+            android:background="@drawable/analytics_tile"
+            android:padding="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:id="@+id/dbBageLabel"
+                        style="@style/AnalyticsTileLabel"
+                        android:text="Bat. age" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/dbBageAlertBadge"
+                    style="@style/AnalyticsTileAlertBadge" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="bottom"
+                android:paddingLeft="6dp"
+                android:paddingTop="2dp">
+
+                <TextView
+                    android:id="@+id/dbBage"
+                    style="@style/AnalyticsTileValue"
+                    android:text="-" />
+
+                <TextView
+                    android:id="@+id/dbBageUnit"
+                    style="@style/AnalyticsTileUnit"
+                    android:text="hrs" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Row 3: Pump Bat. & Phone Bat. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="8dp">
+
+        <LinearLayout
+            android:id="@+id/dbPumpBatTile"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginRight="4dp"
+            android:orientation="vertical"
+            android:background="@drawable/analytics_tile"
+            android:padding="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:id="@+id/dbPumpBatLabel"
+                        style="@style/AnalyticsTileLabel"
+                        android:text="Pump Bat." />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/dbPumpBatAlertBadge"
+                    style="@style/AnalyticsTileAlertBadge" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="bottom"
+                android:paddingLeft="6dp"
+                android:paddingTop="2dp">
+
+                <TextView
+                    android:id="@+id/dbPumpBat"
+                    style="@style/AnalyticsTileValue"
+                    android:text="-" />
+
+                <TextView
+                    style="@style/AnalyticsTileUnit"
+                    android:text="%" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/dbPhoneBatTile"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginLeft="4dp"
+            android:orientation="vertical"
+            android:background="@drawable/analytics_tile"
+            android:padding="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:id="@+id/dbPhoneBatLabel"
+                        style="@style/AnalyticsTileLabel"
+                        android:text="Phone Bat." />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/dbPhoneBatAlertBadge"
+                    style="@style/AnalyticsTileAlertBadge" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="bottom"
+                android:paddingLeft="6dp"
+                android:paddingTop="2dp">
+
+                <TextView
+                    android:id="@+id/dbPhoneBat"
+                    style="@style/AnalyticsTileValue"
+                    android:text="-" />
+
+                <TextView
+                    style="@style/AnalyticsTileUnit"
+                    android:text="%" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Row 4: Reservoir & Profile sync. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/dbReservoirTile"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginRight="4dp"
+            android:orientation="vertical"
+            android:background="@drawable/analytics_tile"
+            android:padding="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <FrameLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:id="@+id/dbReservoirLabel"
+                        style="@style/AnalyticsTileLabel"
+                        android:text="Reservoir" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/dbReservoirAlertBadge"
+                    style="@style/AnalyticsTileAlertBadge" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="bottom"
+                android:paddingLeft="6dp"
+                android:paddingTop="2dp">
+
+                <TextView
+                    android:id="@+id/dbReservoir"
+                    style="@style/AnalyticsTileValue"
+                    android:text="-" />
+
+                <TextView
+                    style="@style/AnalyticsTileUnit"
+                    android:text="iu" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginLeft="4dp"
+            android:orientation="vertical"
+            android:background="@drawable/analytics_tile"
+            android:padding="8dp">
+
+            <TextView
+                style="@style/AnalyticsTileLabel"
+                android:text="Profile sync." />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="bottom"
+                android:paddingLeft="6dp"
+                android:paddingTop="2dp">
+
+                <TextView
+                    android:id="@+id/dbProfileAge"
+                    style="@style/AnalyticsTileValue"
+                    android:text="-" />
+
+                <TextView
+                    android:id="@+id/dbProfileAgeUnit"
+                    style="@style/AnalyticsTileUnit"
+                    android:text="" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

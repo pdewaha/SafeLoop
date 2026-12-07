@@ -1,0 +1,26 @@
+<LinearLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="horizontal"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_weight = "1">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Basal"
+        android:layout_weight="1"
+        android:id="@+id/complexBubbleLabel"
+        style="@style/dashbubbleLeft"
+                />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="N/A"
+        android:layout_weight="1"
+        android:id="@+id/complexBubbleValue"
+        style="@style/dashbubbleRight"
+                />
+
+</LinearLayout>

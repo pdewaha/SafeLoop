@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:minWidth="25px"
+    android:minHeight="25px"
+
+    android:id="@+id/deferredView">
+    <LinearLayout
+        android:orientation="horizontal"
+        android:minWidth="25px"
+        android:minHeight="25px"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/linearLayout2">
+        <TextView
+            android:textAppearance="@style/TextAppearance.Large"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:id="@+id/TBasalTitle"
+            android:text="Extended Bolus"
+            android:gravity="center"
+            style="iBotTitle" />
+
+
+    </LinearLayout>
+    <LinearLayout
+        android:orientation="horizontal"
+        android:minWidth="25px"
+        android:minHeight="25px"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="15dp"
+        android:layout_marginBottom="15dp"
+        android:id="@+id/linearLayout3">
+
+        <EditText
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:id="@+id/TDeferredIU"
+            android:layout_weight="1"
+            android:hint="units"
+            android:numeric="decimal"
+            android:inputType="numberDecimal"
+            android:background="@drawable/Input"
+            style="@style/iBotTextinput" />
+
+        <EditText
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:id="@+id/TDeferredDuration"
+            android:layout_weight="1"
+            android:hint="mins"
+            android:inputType="number"
+            android:numeric="decimal"
+            android:background="@drawable/Input"
+            style="@style/iBotTextinput" />
+
+        <Button
+            android:text="eBolus"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:id="@+id/TEBolusButton"
+            android:tag="inputButton"
+            style="@style/iBotButton"/>
+
+        <!--
+        <Button            android:text="Temp. Basal"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:id="@+id/TTempBasalButton"
+            style="@style/iBotButton"/>
+        -->
+    </LinearLayout>
+    
+    <include
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        layout="@layout/callout"/>
+</LinearLayout>

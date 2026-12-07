@@ -1,0 +1,569 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/analytics_card"
+    android:padding="14dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="10dp">
+
+        <TextView
+            style="@style/AnalyticsCardHeader"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="Loop Analytics" />
+
+        <TextView
+            style="@style/AnalyticsCardSubtitle"
+            android:text="Model &amp; Predictions" />
+    </LinearLayout>
+
+    <!-- Section 1: Insulin & Predictions -->
+    <TextView
+        style="@style/AnalyticsSectionLabel"
+        android:text="Insulin &amp; Predictions"
+        android:layout_marginBottom="6dp" />
+
+    <!-- Insulin OB & Basal IOB -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="8dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginRight="4dp"
+            android:orientation="vertical"
+            android:background="@drawable/analytics_tile"
+            android:padding="8dp">
+
+            <TextView
+                android:id="@+id/dbIOBLabel"
+                style="@style/AnalyticsTileLabel"
+                android:text="Insulin OB" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="bottom"
+                android:paddingLeft="6dp"
+                android:paddingTop="2dp">
+
+                <TextView
+                    android:id="@+id/dbIOB"
+                    style="@style/AnalyticsTileValue"
+                    android:text="-" />
+
+                <TextView
+                    style="@style/AnalyticsTileUnit"
+                    android:text="iu" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginLeft="4dp"
+            android:orientation="vertical"
+            android:background="@drawable/analytics_tile"
+            android:padding="8dp">
+
+            <TextView
+                android:id="@+id/dbBIOBLabel"
+                style="@style/AnalyticsTileLabel"
+                android:text="Basal IOB" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="bottom"
+                android:paddingLeft="6dp"
+                android:paddingTop="2dp">
+
+                <TextView
+                    android:id="@+id/dbBIOB"
+                    style="@style/AnalyticsTileValue"
+                    android:text="-" />
+
+                <TextView
+                    android:id="@+id/dbBIOBUnit"
+                    style="@style/AnalyticsTileUnit"
+                    android:text="iu" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Pre-peak Insulin & Insulin deficit -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="8dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginRight="4dp"
+            android:orientation="vertical"
+            android:background="@drawable/analytics_tile"
+            android:padding="8dp">
+
+            <TextView
+                style="@style/AnalyticsTileLabel"
+                android:text="Pre-peak Insulin" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="bottom"
+                android:paddingLeft="6dp"
+                android:paddingTop="2dp">
+
+                <TextView
+                    android:id="@+id/dbPPI"
+                    style="@style/AnalyticsTileValue"
+                    android:text="-" />
+
+                <TextView
+                    style="@style/AnalyticsTileUnit"
+                    android:text="iu" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginLeft="4dp"
+            android:orientation="vertical"
+            android:background="@drawable/analytics_tile"
+            android:padding="8dp">
+
+            <TextView
+                android:id="@+id/dbIUDeficitLabel"
+                style="@style/AnalyticsTileLabel"
+                android:text="Insulin deficit" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="bottom"
+                android:paddingLeft="6dp"
+                android:paddingTop="2dp">
+
+                <TextView
+                    android:id="@+id/dbIUDeficit"
+                    style="@style/AnalyticsTileValue"
+                    android:text="-" />
+
+                <TextView
+                    android:id="@+id/dbIUDeficitUnit"
+                    style="@style/AnalyticsTileUnit"
+                    android:text="iu" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- BG prediction & IOB Prediction -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="12dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginRight="4dp"
+            android:orientation="vertical"
+            android:background="@drawable/analytics_tile"
+            android:padding="8dp">
+
+            <TextView
+                android:id="@+id/dbBGPredictionLabel"
+                style="@style/AnalyticsTileLabel"
+                android:text="BG prediction" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="bottom"
+                android:paddingLeft="6dp"
+                android:paddingTop="2dp">
+
+                <TextView
+                    android:id="@+id/dbBGPrediction"
+                    style="@style/AnalyticsTileValue"
+                    android:text="-" />
+
+                <TextView
+                    android:id="@+id/dbBGPredictionUnit"
+                    style="@style/AnalyticsTileUnit"
+                    android:text="" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginLeft="4dp"
+            android:orientation="vertical"
+            android:background="@drawable/analytics_tile"
+            android:padding="8dp">
+
+            <TextView
+                style="@style/AnalyticsTileLabel"
+                android:text="IOB Prediction" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="bottom"
+                android:paddingLeft="6dp"
+                android:paddingTop="2dp">
+
+                <TextView
+                    android:id="@+id/dbIOBPred"
+                    style="@style/AnalyticsTileValue"
+                    android:text="-" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Section 2: Carbs & Metabolism -->
+    <TextView
+        style="@style/AnalyticsSectionLabel"
+        android:text="Carbs &amp; Metabolism"
+        android:layout_marginBottom="6dp" />
+
+    <!-- Carbs OB & Glyco Drift -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="8dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginRight="4dp"
+            android:orientation="vertical"
+            android:background="@drawable/analytics_tile"
+            android:padding="8dp">
+
+            <TextView
+                android:id="@+id/dbCOBLabel"
+                style="@style/AnalyticsTileLabel"
+                android:text="Carbs OB" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="bottom"
+                android:paddingLeft="6dp"
+                android:paddingTop="2dp">
+
+                <TextView
+                    android:id="@+id/dbCOB"
+                    style="@style/AnalyticsTileValue"
+                    android:text="-" />
+
+                <TextView
+                    android:id="@+id/dbCOBUnit"
+                    style="@style/AnalyticsTileUnit"
+                    android:text="g" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginLeft="4dp"
+            android:orientation="vertical"
+            android:background="@drawable/analytics_tile"
+            android:padding="8dp">
+
+            <TextView
+                style="@style/AnalyticsTileLabel"
+                android:text="Glyco Drift" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="bottom"
+                android:paddingLeft="6dp"
+                android:paddingTop="2dp">
+
+                <TextView
+                    android:id="@+id/dbGlycoDrift"
+                    style="@style/AnalyticsTileValue"
+                    android:text="-" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Carbs expected & Carbs observed -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="8dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginRight="4dp"
+            android:orientation="vertical"
+            android:background="@drawable/analytics_tile"
+            android:padding="8dp">
+
+            <TextView
+                style="@style/AnalyticsTileLabel"
+                android:text="Carbs expected" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="bottom"
+                android:paddingLeft="6dp"
+                android:paddingTop="2dp">
+
+                <TextView
+                    android:id="@+id/dbCarbExpected"
+                    style="@style/AnalyticsTileValue"
+                    android:text="-" />
+
+                <TextView
+                    style="@style/AnalyticsTileUnit"
+                    android:text="g" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginLeft="4dp"
+            android:orientation="vertical"
+            android:background="@drawable/analytics_tile"
+            android:padding="8dp">
+
+            <TextView
+                style="@style/AnalyticsTileLabel"
+                android:text="Carbs observed" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="bottom"
+                android:paddingLeft="6dp"
+                android:paddingTop="2dp">
+
+                <TextView
+                    android:id="@+id/dbCarbObserved"
+                    style="@style/AnalyticsTileValue"
+                    android:text="-" />
+
+                <TextView
+                    style="@style/AnalyticsTileUnit"
+                    android:text="g" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Carb drift (full-width balanced strip) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/analytics_tile"
+        android:padding="10dp"
+        android:layout_marginBottom="12dp">
+
+        <TextView
+            style="@style/AnalyticsTileLabel"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:text="Carb drift" />
+
+        <TextView
+            android:id="@+id/dbCarbDrift"
+            style="@style/AnalyticsTileValue"
+            android:paddingRight="6dp"
+            android:text="-" />
+    </LinearLayout>
+
+    <!-- Section 3: Sensitivity & Activity -->
+    <TextView
+        style="@style/AnalyticsSectionLabel"
+        android:text="Sensitivity &amp; Activity"
+        android:layout_marginBottom="6dp" />
+
+    <!-- Sensitivity & Carb / IU -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="8dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginRight="4dp"
+            android:orientation="vertical"
+            android:background="@drawable/analytics_tile"
+            android:padding="8dp">
+
+            <TextView
+                android:id="@+id/dbSensitivityLabel"
+                style="@style/AnalyticsTileLabel"
+                android:text="Sensitivity" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="bottom"
+                android:paddingLeft="6dp"
+                android:paddingTop="2dp">
+
+                <TextView
+                    android:id="@+id/dbSensitivity"
+                    style="@style/AnalyticsTileValue"
+                    android:text="-" />
+
+                <TextView
+                    android:id="@+id/dbSensitivityUnit"
+                    style="@style/AnalyticsTileUnit"
+                    android:text="" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginLeft="4dp"
+            android:orientation="vertical"
+            android:background="@drawable/analytics_tile"
+            android:padding="8dp">
+
+            <TextView
+                android:id="@+id/dbCarbPerIULabel"
+                style="@style/AnalyticsTileLabel"
+                android:text="Carb / IU" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="bottom"
+                android:paddingLeft="6dp"
+                android:paddingTop="2dp">
+
+                <TextView
+                    android:id="@+id/dbCarbPerIU"
+                    style="@style/AnalyticsTileValue"
+                    android:text="-" />
+
+                <TextView
+                    android:id="@+id/dbCarbPerIUUnit"
+                    style="@style/AnalyticsTileUnit"
+                    android:text="" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Activity & Activity score -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginRight="4dp"
+            android:orientation="vertical"
+            android:background="@drawable/analytics_tile"
+            android:padding="8dp">
+
+            <TextView
+                style="@style/AnalyticsTileLabel"
+                android:text="Activity" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="bottom"
+                android:paddingLeft="6dp"
+                android:paddingTop="2dp">
+
+                <TextView
+                    android:id="@+id/dbSteps"
+                    style="@style/AnalyticsTileValue"
+                    android:text="-" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginLeft="4dp"
+            android:orientation="vertical"
+            android:background="@drawable/analytics_tile"
+            android:padding="8dp">
+
+            <TextView
+                style="@style/AnalyticsTileLabel"
+                android:text="Activity score" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="bottom"
+                android:paddingLeft="6dp"
+                android:paddingTop="2dp">
+
+                <TextView
+                    android:id="@+id/dbStepsScore"
+                    style="@style/AnalyticsTileValue"
+                    android:text="-" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

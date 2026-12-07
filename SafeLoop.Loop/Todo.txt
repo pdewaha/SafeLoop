@@ -1,0 +1,659 @@
+﻿LATER IDEA: Measure after carbs, what it really took to get back to zero, To adjust CIF over long turm
+LATER: Better fitler, with hamel filter
+LATER: Error in Dialogs, with mutiple calls if done or change on focus, check dialog.cs and make breakpoints on callbacks
+LATER: Check for drift patterns, to identify false parameters in carbs & insulin
+OPEN, CONCEPT: Regarding adjustments, Do we now include corrections in basal baseline or not? E.g. corrections are huge, he reacts fast suddenly, drop in drift, does it say something about basal drift, or ISF?
+OPEN, CONCEPT: Attention, if insulin settings are of, we get dips, as mentioned above.
+LATER: Worth using crashality for error loggin? Or Firestore
+---------------------------------------------------
+
+Boot receiver? Revise, check, not working on xavier phone, also on new installation?
+
+When Freefloat, makes basal drift adjustment, when carbs eaten, loadmodel comes, doesn't cancel drift basal
+> Same goes for freefloat itself, when do we reset?, never?
+
+in effectmodels, this.features.isf, this.feateures.iAdjustment is wrong, it should be the actual slot values, which may change over time, history would be wrong
+> Chefk if basalModel, evaluates drift correclty in sense, glyco vs active = ratio, then compare to basal set, and derive drift from that?
+> dont modulate expected glycogen?
+> In studio you can see, when abrupt change of modulation happens, it wrongly pumps estimation to 180 e.g.
+
+DONE: Drift not used, ass IOB >0.1 when I auto correct, as user.. User bolus
+DONE: Validate? Statushandler fails, guess when pump error?
+DONE: Validate? SMS remote meal, graph refreshes, but lastcarbs & lastbolus not?
+
+Validate Executed usertreaetment while calculating new incoming reading
+-> null point, concurrently between statushandler run, and other one. Runner=null, need to use locking mechanism of backgroundservice, to serialize
+
+Revise permissions
+More: Implement dexcomListener
+
+Verify glycogenoptimizer (espacially, profile modulation), analyse outliers on 18-19, are corrections included correctly? how is COB counted, since we should ignore?
+
+Graph on optimizations/Tuning?
+Too many recommendations on LG, of sensitivty, with 0 samples.
+Implement CarbOptimizer (cif, & characteristics)
+TRY Filtering expectedGlycogen?
+Create basal drift series when no COB, to illustrate & calculate base glycogeninput (by hour)
+AAPS double booking of bolus
+
+
+IMPORTANT: How does profile modulation impact drift, and basal drift modulation?
+Logically fallacy, when modulating basal, it impacts, but not taken into accoutn while bolus in parallel addresses same issue, one of two?
+> Deduct basal decision from dose on bolus decision?
+> Not yet, seems no risk
+
+Normal?: Huge problem, when basal is zero, and have high basal incoming, pbg is ultra high
+Evaluate more on bolus ? Total observed, awaited, etc. Like Carbs, plus more complex drift? Or non-sensical?
+
+Observations in theory should at least be near perfect (carbs, bolus), in studio
+Important: Is dephasing imply a false drift on average?
+Deduct ISF from glycogen, how, possible?
+
+DONE: Implement rest of dexcom receiver, with correction.
+DONE: Sensor Insertion time routine.
+DONE: Implement SMS: MEAL & BOLUS (SL:BOLUS)
+DONE:> Update after usertreatment, but what about statusrefresh?-
+DONE: Trace Com of SMS / Intents
+DONE: Lost Carbs & bolus at 16:43, it is on set of 39, as lastbolus, but newly calculated after wards has not bolus or carbs.
+DONE: > Message broker 244-> 4.8 constraint is problem, but problem is more fundemantal, analyse what happened and why cob are not considered, or showing up in history, during calculations?
+DONE: > It is lost?
+DONE: > Also implement context execution on this critical part, check if no deadlock happens.
+DONE: Implement sms mode change
+DONE: Need upload of logs to firestore on command, and sms
+DONE: Implement basic SMS host
+DONE: TimeoutCheck not working anymore.
+TEST: BUG Pump errors or others can't be parsed, it is dictionnary with enums?
+DONE: Listen to everything, just don't execute?
+DONE: Login not working anymore, stuck at synchronziging.
+DONE: Need initialize notification for foreground.
+DONE: Simplify notifications?
+DONE: Awaiting data, no real updates on loading?? Backgroundservice
+
+Activity indicator
+ACTIVITY_HOLD BETTER> Synthesize score
+ACTIVITY_HOLD> ISF modulator
+ACTIVITY_HOLD> Explicit model loadmodel etc, to slow early on high activity
+DONE: Migrate Communicationresult to Log.c();
+DONE: hook activity logic to mastermode change, to be dynamic.
+DONE> Activity series
+DONE> Series in displays
+DONE> Implement activity indicator in Studio
+
+DONE: BUG: Simulate 1 good SGV, 1 blind SGV, 1 good SGV. see if glyco gets corrected?
+DONE: > glycogen.dose ==null set through timeoutcallback.. later in CorrectionHistory, predictions are run, and glycoeffectmodel gets null during evaluateAt
+DONE: > Solution, not setting null, taking expected, it will be rerun anyway
+
+DONE: Execute optimizer on different instances without block main instance, so we don't need to serialize
+DONE: Kill busy logic
+DONE: mutualize wakelock in backgroundservice, replace all occurences
+DONE: issued insulin, then status came and didn't register boluscarbs
+DONE: > Maybe new statushandler on the way & carb request colided, need to sequentialize access? events with bolus etc.
+DONE: Access to pump is now serialized (Event, Loop runs, and others);
+
+DONE: Check timeouts on pump aaps etc, I think we are too impatient, in aaps command?
+DONE: Put grace period in to busyStart, to disable locking out?
+TEST: onResume, Log.e not set to instance, probably activity killed, and then SL gone, need to kill activity in monitor and test?
+TEST: BUG: Screenshotted slot bug, check my phone.
+DONE: SyncManager?
+DONE: Check if optimization engine is all garbage collected, or wastes memory
+
+DONE: Booking breach bug
+DONE: BASAL in Freefloat for corrections corrent, why dicosiate in executionplanner?
+DONE: BUG: Correction of 0.6, dismissed with marginal?
+TEST: Don't invoke timescheduler late routines, if actually treating status (lock, or signal busy)
+DONE: Implement crashalytics
+DONE: Realise android recommendation browser.
+DONE: Add theoretical bolus for meal
+DONE: BUG: When no data e.g. 21mins, and trying to give carbs, it crashes
+DONE: MetaModels don't have onboard.
+DONE: Implement paramter fitter in sensitivityoptimizer, derive both criterias.
+TEST (cron): Calculate optimizations once, after midnight.
+TEST: Getting Max Bolus breach, when bolus after new value, due to corrections, remove corrections from throttling.
+DONE: Serialize access to pump, maybt httat's the reason for lock ups
+DONE: Show basal modulation in % in frontend, tap on it switch between % and absolute?
+DONE: GlycogenOptimizer, expected is manipulated by modulation, which destroys analysis, can'tg et modulation to normalize, change logic
+DONE: Add error feedback in backend, in metrics or status, when pump doesn't respond (decisiomaker == false in loop), use that point
+DONE: Visualize errors in dashboard.
+DONE: No value or late 6mins, execute bolus, crashed, restart crashes too
+DONE: Question: If Mopdulation = 200%, and drift = 1.8, is it applied to modulation or base?
+DONE: Basal Drift not executed in freefloat, check screenshot? is basalneeded wrong? check
+DONE:             if (haveCarbLoad() || haveInsulinLoad(false)) in basalmodel, which is making to tight constraints on insulin load from food (0.05)
+DONE: Integrate optimizer in mobile app, so it runs and saves into firestore
+DONE: When pum pmakes error, hole slot is broken, need to catch, and go on.
+DONE: LL_Model, retake basal, when food is administered event when low
+DONE: FF_Model, retake basal when consecutive rises
+DONE: BUG: Nullable exception, nullable must have value, in reverseAccounting, when basal error happens.
+DONE: Fit food,
+DONE: Need proactive correction in loadmodel, no corrections before peaktime?
+DONE: Run optimizer on demand through event?
+DONE: > Save results in Firestore in dedicated space on root
+DONE, not a bug: BUG: Studio, Carbs 40 Gly 35, 10 carbs/h.. Dips lower than expected, doesn't follow the prediction
+DONE: Stuff LoadModel, make basic corrections?
+DONE: PrePeak all false?
+DONE: Error in a1c
+DONE: Show Carb Drift in graph
+DONE: Check if user corrections shouldn't be handkled in freefloat, as it is a real problem, to wait for the switch
+DONE: Loadmodel, maybe just a carbmodel?
+DONE: Corrected model gets called too often?
+DONE: > Make breakpoint in correcthistory in loop, 
+DONE: Think so, check Studio, where Carbeffect has no latency. Drift > 1.2 in the end Drift < 0.8.. Which indicates dephase
+DONE: Dephase in insulin impact, make bolus 0.4, check bolus impact -1, glyco expects 2.6, but measures 3.7 slot influx, react model reacts to fast?
+DONE: Bug in Carb effect? Expected is climbing faster than latency?
+DONE: Apply new history fixing to fix history of glycogenmodel.
+DONE: How to refilter past?
+DONE: Filter in loop build in, not as assessment model.
+DONE: Apply filter, then rerun each model for change value, save..
+DONE: Then do final run on current with decisionmodels etc.
+DONE: Glycogenmodel vs Carbmodel vs basalmodel
+DONE: Glyco should determine the delta, basal base drift, carbmodel, the registered carbs based on glyco
+DONE> Have same issue with bolus, TOTATLINSULIMPACT = null in studio.
+DONE> NEED to make boluseffectmodel as metamodel, which regroups ebolus, carbbolus, userbolus, correction bolus
+DONE: Have double booking in getInsulinImpact(), bolus.impact + user.bolus..
+TEST> Need to eboluseffect, not only in future, implement that effect class
+TEST> Then use metaeffectbolus model to fill insulin.bolus data (totalimpact) etc.
+DONE: Decisions not shown right in analyticsfragment
+DONE: Estimated A1C in statisticsmodel based on weekly average
+
+
+SAFETY: Absolutely build inm more failsafes, define if something is unlikely, e.g. had bug where all predictions were stable, gave insulin all the time
+Inconsistency between, glyco & basal mitigation, Glyco comes from basal logic, but is derailing BG prediction, as it impact directly and basal is always late.
+> Sync basal earlien?
+> Filter glyco curves, to get it smoother?
+> Drift goes wacko when carbs are inputed, no surprise, -> Block drift in carb detection
+> Synchronize impacts with glycogen & drift with curve fiting, to synchronize deviations. 
+> Use synchronization data to deduct InsulinEffect curves & or Carb curves?
+> Have no carb series, and onboard = 0 in glyco model, need to refactor, to get most data from the beginning.
+
+LATER: Profile modulation, is it considered in glycogen, basal predictions?
+> Logical bug, when I put 200% profile, glycogen in future is very high, the missing basal in the past, predicts high. Maybe not double glycogen, but half isf?
+
+Important, when starting phone, no metrics available, basal=null or 0, does make high bg impact
+Important: Should glycogen, also contain the carbs part? or filter it out? If carbs part is in, it can be use to determine the general drift?
+Insight: GlycoDrift > 1 = UAM
+Revise load, is it only carbs or insulin too, as it messes with drift?
+
+
+LATER: Generalize series in observable series, in Studio
+
+LATER: Bug in BasalImpact, Finalbg is too low, because on 14:00 basal rate changes, and glycogen drops 1/2, but basal ??
+> Bad alignment of glyco & basal when calculating needed basal?
+> Not a real problem, ass BG will adjust through time, but it influences the present to much, is FinalBG to far away?
+
+IMPACT: LoadModel imnplement correction only for sure things. currentBG-HIGH > pbg-high  & pbg > high
+Retake basal, when iob + biob < piob? ass tactic
+
+Another bug, start from scratch, new install, now BG history, first values comes and bg prediction goes through rise? What is not taken into account?
+> Check screenshot
+
+Later: Filter is working, but not integrated in chartcontroller? Missing dots
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+IDEA: Use exact values on virtual person and loop, an optimize the simple pump, it should be harmonic?
+IDEA: Use 10% safety margin to ISF, for Aggressive, 80% to moderate.. just idea
+IDEA: not only measure impact of basal, etc.. But stop basal 1h automatically, measure impact
+IDEA: FreeFloat approach, Basal should only strip delta?, does it do that, or wait until curve is on point till 0irq?  
+IDEA: Implement Filter, with looking forward in aggressive, only if distrubiton is narrow and stable
+LATER: Revise all saftey references, and proper implementation
+FUTURE: getBasalFor, doesn't stop when temporary profile is terminating in deadline 
+TEST: New Transaction transportation logic, probably saving too much?
+TEST: cleandb metrics disabled, as metrics disappear
+Test Remote commands via FS, with no internet
+BUG: In webfunctions, if cloudsettings are send to node.js, it gets send back to master.
+BUG: When bolus, no new status is generated. Should we run loop too?LATER: Before running loop algo, check configuration settings, LoopConfiguration, have 0 everywhere now
+LATER: Check if loop reacts on AAPS intents, when on login string?, shouldn't be master, but does so.
+LATER: At sometime, need configuration interface for profiles
+FIX:  Migrate to node.js 10, javascript errors
+
+TEST: Redo create getHistory(), include future evolution?
+DECIDE: Anticipated basal Effect, etc not workig when builfuture, has ebols or more temporary basal.. Need to override??
+LATER: Show filtered BG in compactdigest
+LATER: Why things are like they are, spawn Event on Bolus change?
+LATER, CAN't FIND, libary?Error during init fs (The type initializer for FireStoreettings, threw exception)
+> Method not found: bool Firebase.Firestore.FirebaseFirestoreSettings.AreTimestampsInSnapshotsEnabled()
+ONGOING: Look into error of fms cloud functions
+LATER> MUST  ignore basal modulation in future, and always assume base basal rate.
+
+--------------------------------------------
+
+TEST: getBolus() includes ebolus, and shjows in insulin.bolus double booking?
+TEST: Bug in PrePeak insulin with future bolus (ebolus), it is accounted even it didn't happen.
+TEST: FILTER MODEL with Glycogencorrection
+TEST: Request IRQ 0, marginal, no recall of basal.
+TEST: Reset basal to hold even when to early, so it doesn'T get risen up, and directly down
+
+
+Later: Had colision with decsion execution & food request. need to lock pump communication, sequencialize
+Check if timeout of profile modulation, reset AAPS to the new profile modulation (suspect not, but maybe was a race condition)
+
+
+Idea don't dispatch more insulin than currentbg-target as limit for pbg-target as failsafe?
+DONT KNOW: Discrepancy on basal AAPS basal, Check who set basal.dose, there is a bug somewhere, don't think it is aaps absorption
+
+
+LATER: Implement more safety features, e.g. ProxyPump, daily limits etc. etc.
+
+TEST: SecurityModel, makes basal on hold, when near median prediction, but if rises, no counter model, cancel the basal hold
+TEST: > Make simple load model to deblock, basal holds.
+TEST: Digest, chartcontroller  doesn't seem to progress, when making timeouts?
+
+---------------------------------------
+TEST on REAL: implement devicestatus handler in importreceiver, for battery and reservoir etc...
+TEST: AAPS mode, basal on 2nd device (maybe first too), not reflecting basal (due to nscliend filter?)
+TEST: Massive Carbs insurge, probably AAPS restart NSClient?
+TEST AGAIN: Carbs doesn't seem to work, on meal dialog, wrong challenge, but probably wrong interpration of result.
+
+
+TEST: digest is huge, need to limit.
+TEST: RUN all models always, just don't execute when OFFLINE OR AAPS, search for those blockers
+TEST: Re-Add prediction series to status
+TEST: Carbs per UI is wrong? It was 7 in settings in firestore?
+TEST: > No it is right, but blocks at 10
+
+TEST: IOB is going down quickly? 1 issued, 0.5 booked directly after, same in studio > Debug there.
+TEST: > Fixed normal case, but need to validate pivotslide for anticipatedbasal
+TEST: > Zero basal is more negative than basal effect, should be inverse.
+
+
+
+DONE: Redo Graphics rendering
+DONE: > Analyze Lengths
+DONE: > Add more charts
+
+DONE: Add Target line & low limit
+DONE: Hide Prediction lines if they are stable or straight, exception SynthBG
+DONE: Hide ebolus = 0 elements in graph, just if active.
+DONE: Tap to cycle between:
+DONE: Drift
+
+DONE: FreeFloat implements basal modulation on drift?
+DONE: Need two channels to decision maker, one for basal & one for bolus?
+DONE: Realize in executionplanner, disociation of basal and bolus, also implement temp basal modulation?
+DONE: Add GlycoDrift as Series, we can capitalize on Trend functions, and maybe smoothing?
+
+DONE: Check glycogenmodule in depth, jittering, ?
+DONE: > Jittering is ok
+DONE: Make sensitive version to find fast falls.
+DONE: Move glycogendrift to glycogen object, not analysis.
+DONE: Remove executed decision from logic, shsould be scanned by retained, which needs to be renamed to decisions
+
+DONE: Bug when going to Offline, not switch back on temporary
+DONE: Make closed models which are active no over bg range, but other factors, or else we get instable behavior .e.g LoadModel does also the ohold
+DONE: > Harmonize decisions on FreeFloatModel, check studio with too much glycogen.. Gives insulin, then stops it.
+DONE: IMPORTANT Later Idea, really count measured gylcogen.. E.g. had 0 basal for long time, nearly no iob, somehow it didn't rise, but metrics contain planned glyco.
+DONE: Add getCarbs() etc from glycogenModel, so it makes sense overal, 
+DONE: Check bug on 18:15 in freefloat
+DONE: Rebuild problem in simulator
+DONE: Fix by not jumping back to normal basal, when glyco is not on expected (?)
+DONE: > Added RawBasalImpact, to monitor the doses
+DONE: Yes it is ok, glycogenimpact, should not be used in predcictions, to influence anything? it is an explanation model, verify
+DONE: Had seen, PPI bigger with ebolus, cancel ebolus did reduce ppi?
+DONE: PrePeak insulin = but prepeakinsulin impact = -11 in prod
+
+DONE: Add analysis indicators over basal glycogen mismatch, or modulation.. Show in App, to give feedback on basal accuracy, even recommended basal.
+DONE: Implement measured glycogenseries.
+DONE: Make sure that anticipated basal etc, is based on planned basal, not on hold basal. Need to rehold
+DONE: StreamLine normalization? Or make use of, as Event seems to be special
+DONE: Add loop runtime in Status next to loopresult
+DONE: Burst mode in studio
+DONE: Disociate Carbbolus? > Issue, have carbeffect && carbBolusEffect
+DONE: Disociate Userbolus from bolus.userDose?
+DONE: BUG haveBolusLoad is positive, for autocorrection by freefloat, need to disociate basal account onboard and correctionbolus, how?
+DONE: Bug in reactmodel, wrong bg's?
+DONE: STILL BUG: Bug, when temporary status expires, it needs to reactive AAPS or deactivate AAPS, not done right now.
+DONE: Max bolus frequency should not apply on failed
+DONE: loadRecent only called in stable loopContainer?, give history to loop directly, so we can cache anything. LoadRecent only during boot up
+DONE: Add Trendprediction low reaction, decelerating.
+DONE: Statistics Yester Today, today always seems to less.
+NO: Algorithmic/Logical error, when basal ==0 or > 1x, Predictions based on future, assume the consequence is executed, and decide on basal again, 
+DONE: Need to return to normal basal at some point, execution planner doesn't get it done.
+DONE: CorrectionDose is free
+DONE_ .dose is free
+DONE: .correctionDose : AAPS SMB, SafeLoop correction??
+DONE: .userDose : EventCorrection (user)
+DONE: .carbDose :  EventFood
+DONE: IMPORTANT: IOB is wrong in Studio, when launching Ebolus, even when ebolus just active 2 slots, it acccounts the whole dose, including future.
+DONE: IMPORTANT LATER: AAPS correctiondose, to basal booking?
+DONE: > Think about representation of correctionBolus? it shows and is measured under basal, iritating, also mealcalculator uses iob
+DONE: > basal should update correctionDose, which are visualized, also userBolus should be distinced. IMPLEMENT
+DONE: Is ebolus reflected in iob?
+OK: Max bolus frequency applies to with basal boluses (maybe ok, maybe not)
+DONE: enter 1 iu in studio, not shown in graph?
+DONE: Settings for insulin Peak & HalfTime
+DONE: pump bat & phone bat red, without reason
+DONE: Ebolus missing in bolusAssessment EffectModels? Now in Synthetic
+DONE: > Add Ebolus in studio visualisation, and enable disable ebolus in frontend.
+DONE: Need more space to write decision module in app, on analytics screen
+DONE: No bolus correction noted from AAPS.
+DONE: Have logical problem with getModel(), e.g. multiple basalEffect, need to nuance in dedicated classes.
+
+DONE: Error battery=reservoir? with *100 = 7700
+DONE: Discrepancy on AAPS double bolus noted again. (was rounding error)
+DONE: alarm input needs to work, can't turn off alarm settings
+DONE: Alerts dialog out of whack
+DONE: When remote bolus not availaable by aaps:>>>>
+NO: Implement mutliple decision execution in no urgent contexts in decisionmaker
+DONE: carb/iu in analytics screen, seems wrong (7.1)..
+DONE: KEEP METRICS IN RAM, ONLY LOAD DURING STARTUP.
+DONE: When second device is online on screen, it doesn't update new values, which are on cloudsettings (missing push, oder no update calls?)
+DONE: 10:54:44.473 PM syncStatusWith Had exception during saveStatusAsSGV Metrics/GSrVjWIRzWZbVogsNyhcEcZqwBt2/history/116903 this.toDate is not a function
+DONE: AAPS filter works, but when in AAPS and bolus through safeloop, it doesn't match with local event, and is booked two times.
+DONE: Yes: Kill Digest approach? Replace compactDigest to directly pack Metrics, or keep.
+DONE: Implement deep load of metrics, in DataSet not in models
+DONE: timeoutcheck even running on non master phone
+
+Build Test indicator which indicates approach stability , which approves a test.
+> BASAL Test appropriate, as 
+
+When setting glycogen to 25, logic tries a lot of tempararies over time, but they always get finished, shouldn't it be constant ideally?
+> Is the decision coming to late, because it is still active for some time?
+
+Test App in AAPS mode for 24h
+Test App in own mode for 24h
+
+SENS = SUM (GIVEN INSULIN) / SUM(PLANNED) + DELTA/ISF (only works in) ?
+
+DONE: Challenge failed, put result from aaps in Result
+DONE: Remove splash=> MainLauncher
+DONE: LoopContainer, set Alarm for timeout check, when not null, should check if status is recent, as for now, re-runs might also destroy timeings
+DONE: BG value fixation module, in filter?
+DONE: It is a spline, so ok. CubicFiter isn't appropriate for long distances, need to find solution.
+DONE: Make everything function again, with those DataSet changes (bigger history etc, timeframe might not be perfect for all users now)
+DONE: Check basalPlanDeviation in studio, if values are sound
+DONE: Need to revise call structure, experimentmodel relies on statistics etc.. Should post run?
+DONE: Adaptation model to new logic, like getDataSet, validate from datset 
+DONE: Make LoopContainer in thread, or thread in LoopContainer
+DONE: Need Freeload smooth irq, as of now we have switch on switch off scenario
+DONE: Adaption result devieation is unstable at beginning, need to contraints
+DONE: Remove Loop from Model? To run predictions in container, it seems there are collisions.
+Implement indicators in analysis.
+Implement way to detect off balace, glyco vs pumpbasal vs basal.. Overall basically autosens, for logging, not reacting.
+Run Studio and test for incoherences in predictions, bolus basal, etc..
+Implement basic decisionmaker, FreeFloat (Do I need percentages to execute?)
+Reload on third device not working (maybe because of resets?)
+
+DONE: PBG Delta => IRQ  for freefloatmodel
+DONE: Implement decisionmaker filter, to filter inappropiate recisions from current status
+DONE: Shorten decisions, probably duplicate requests, like X times - infity ofr basal, clean this up in decisionmaker
+DONE: Find a way to cancel ebolus through decisions?
+DONE: Low basal from smartmodel taken instead of security model (check bugcapture.png)
+DONE: Redo Decisionmaker IRQ & Priority
+DONE: Implement decision result in Studio
+DONE: Move executionplanner, to Result so we can use the text for analysis in lastdecisionbox to explain what happened
+DONE: Add last decision to Studio
+DONE: Double booking of aaps bolus, when manualy bolused.
+DONE: > Also go on, butz ensure security model keeps running, if others fails, add nobg to securitymodel
+DONE: Make Loop more failsafe, imagine stomething is wrong, in AAPS mode everything should go on
+DONE: > Test fail in decision models throw exception, example
+DONE: > Do I need to include Assessment models? Yes, but security model really needs to be failsafe then (not rely too much on other things)
+DONE: In studio, simple trendline doesn't work, filtered bg not working?
+DONE: Are microboluses by AAPS absorbed? TEST
+DONE: When safeloop starts, try setting actual state to aaps
+ACCEPTABLE: Battery age not refreshed, when pump & care activities.
+DONE: State clean up of target & profile should contain routines to sync aaps
+DONE: Check applyData in Dataset, check if pumpbasal & glycogen doubles when profile is double.
+DONE: Check Status AAPS, if basal changes, we get full statushandler update delivered in the end
+DONE: > Current index, doesn't reflect changes of aaps, through treatmenth andler, the others do (future)
+DONE: Statistics not running on analytics page (yesterday, today)..
+DONE:  Cage, Sage, Iage, Battery age
+DONE: Test functions:
+OK: 1) Bolus
+OK: 2) Ebolus
+OK: 3) carbs 
+OK: 3) Target
+OK: 4) Profile (basal should increase at is planned pump basal)
+OK: 5) Loop mode (e.g. Stop insulin, basal goes to 0)
+DONE: DELTA, is not showing anymore
+DONE: Show decision in app.
+DONE: Pumpexecution is done asynchronisly, which leads to assessement error in digets (ebolus, basal)
+DONE: Ebolus not shown in chartcontroller after direct entry
+DONE: When basal changes, future digests, don't have the updated version, how to cope?
+DONE: Mobile chartcontroller, NOW is too offset.
+DONE: Had double invoke of dataset.load, one value, and one timeout (are we canceling timeout when reading comes in?)
+DONE: StoreCapsules doesn't have datetime for metrics (Make loading history erreonous)
+DONE: Metric returned doesn't belong to history, > incoherence
+DONE: Metrics created, are not saved?
+DONE: Draw Basal & Ebolus in simulator for future
+DONE: Simulation basal draw> Check if past basal, is recalced? As simulator shows same level for everything, when not tricking with no basal.clear()
+DONE: Slow Dive, temp basal 15min on each iteration, instreado f saying it is already suspended
+DONE: BuildFuture needs to use current temporary basal & ebolus, is it used in effectmodels? should be, it is in build set.
+DONE: Need to remap all values, as they might change, pumpbasal, glycoinflux etc.
+DONE: Model radiobuttons in Simulator
+DONE: getLatest & getFreshest need to be overhauled due to extended history 
+DONE: Transform MetaData to Helper Shorcut class, with getters referencing Metrics, history. etc
+DONE: ###### NEW READING (112790) But reading is saving 112791??
+DONE: 0+1 effectmodel is a thing, check studio, to see which one overlaps. (AnticipatedBasalEffectModel, GlycogenEffectModel)
+DONE: SaveMetrics, invoked a lot.
+DONE: Future basal or ebolus, not visualized.
+DONE: Filter old readings
+DONE: Double invocation on BGReading
+DONE: Not Possible: Replace MetricsDigest with json functions
+DONE: Move int to ENUM, it works with serialization
+DONE: Missing Situation entries
+DONE: After carbs, refersh is done, is last bolus & last carbs updated? I think it coincided with refresh
+DONE: Error during metadata, current can be null.
+DONE: Simple Carb calculator (Think about pump carbs command, so AAPS knows)
+DONE: Decisionmaker should execute all urgents, e.g. ebolus & basal on hold
+DONE: Refresh on remote device, doesn't give new status, 
+DONE: Move loop result to statushandler?
+DONE: How to handle GABs in metrics history? Impact? Yes on predictions over insulinonboard, important
+DONE: StatusHandler called twice?
+DONE: Bolus value not shown in graph (chartcontrolelr)
+TEST: Go into insulinstop, basal stop for 2 hours, suddenly after 50 minutes, only 10 minutes left to timeout, so infact 1hour?
+DONE: Implement looptoo refresh on rerunstatus update
+DONE: Feedback look from AAPS (temp)
+DONE: Saving without entity
+DONE: Stats today & yesterday
+DONE: Revise States, OFFLINE = NO DECIsION, STOP ALL INSULIN=ALWAYS 0;
+DONE: Use AAPS still as loop?
+DONE: Use special loop status (AAPS)
+DONE: Need to absorb bolus
+DONE: Use ID filter for treatments
+DONE: Propagate Target to AAPS too
+DONE: What else, we need to get it done
+DONE: Do cancel Events (profile, target, status) also consider send update to aaps
+DONE: Implement Logic in decisionmaker, stop all insulin: Need new state in loopstatus = STOP ALL INSULIN.
+DONE: Move LoopStatus to top?
+DONE: SetPump Profile, set it on AAPs too, 
+DONE: Change modulation on pumpBasal, in function of modulation
+DONE: Profiles Sync when nightscout updates through AAPS
+DONE: Implement ProfilesFetcher, and sync settings with those from aaps, for starters
+DONE: Drop BG value, to make a timeout refresh invokation, Alarm
+DONE: No request acception two second device anymore.
+DONE: TEST New safeloop with multiple devices.
+DONE: Is Ok tho, BasalToDose, in executionplaner uses DateTime?? So it will be deferred for calculation by timeout, need to use something else?
+DONE: Situation no synchronized after decision making?
+DONE: Temporary basal doesn't show in status, it's still the normal one
+DONE: Redo Chartcontroller basal & ebolus logic, Basal 0.1 apparently, but chartcontroller displays empty.
+DONE: Timeout Metrics in the future.
+DONE: 01-19 23:48:18.686 D/SL:Store(17027): Had exception ('profiles' value cannot be converted.) during geting (Plugin.CloudFirestore.DocumentReferenceWrapper:Profiles)
+DONE: **System.NullReferenceException:** 'Object reference not set to an instance of an object.'
+DONE: Replace datetimeoffset.utc values through loopClockcalls, or metrics datetime
+DONE: Implement timeout run in loop
+DONE: Add rerun button to Studio, to test update
+DONE: Mobile Bolus, eBolus
+DONE: Ebolus not working
+DONE: Event log not getting updated? or maybe UI uses wrong property
+DONE: Protocol is empty (no bolus seen)
+DONE: Simulator: Does Pump basal/h input actually do something? Should have impact on reactmodel?
+DONE: Check if loop can be rerun with same metric or id, and overwrite everything instead of spawning new
+DONE: If no status is received from anywhere, if chartcontrollers moves forward, and leaves gap
+DONE: Statisticsmodel requests 2 weeks of data, way too much, meed to cache?
+DONE: Align to new Situation classes, kill sgvseries
+DONE: Fix Basal & eBolus
+DONE: Kill LDB again
+DONE: Decisionmaker log and model in action with remarks, in metrics or status
+DONE TEST:LoopContainer, contains hardcoded profileconfiguration, need to integrate
+DONE: Target.duration should be null for forever target, or use type
+DONE: Login and created data structures
+DONE: clean up Target & Profile before loop runs
+DONE: Clean firebase, new signup
+DONE: Add basal input text in studio, for pump programmed basal.
+DONE: label descriptiion log uniform events result
+DONE: What abaout jobs?
+DONE: Wakelock for loopcontainer?
+DONE: Implement ProxyPump, which executes job, helps to capsule AAPS logic, and improves general logic (simplify?)
+DONE TEST LONG TERM: kpis
+DONE: Profile modulation, intern and aaps command, need to reset pump to normal modulation when profile runs out.
+DONE: Need profilesettings with profilemodulation in it.
+DONE: glycogenmodel totatlly misses profile modulation impact
+DONE: look for profile modulation references
+DONE> NO, need pump basal... Set basal profile to 0 in pump? Do rest with tempbasal over 1 hour need, need basalDecisionmaker, for long term basal
+DONE: Reload,  heavy cpu on deserializing
+DONE: Clean MetricsProxy Table, for index < X
+DONE: Status.delta = null on first reading, maybe make it 0
+DONE: Basal  in Status needs to be set, even when no temporary is there, (in status)
+DONE: Move to dedicated profile class
+DONE: ReRunStatus Update to run new status (when something updated)
+DONE: Need cancel of TemporaryProfile
+DONE: Had restsharp error;
+DONE: Chartcontroller not receiving data, sgvseries?
+DONE: Implement basic functions UI
+DONE: TEST: Loop, change mode and duration
+DONE: TEST: Implement basic functions UI Target TARGET
+DONE: TEST: Implement basic functions UI Need finalize - Profile Modulation
+DONE: Prediction lines not showing
+DONE: STATUS.cs LoopStatus, two classes, also in firestore, status=0, 
+TEST DONE: Check how to receive direct apps answers
+TEST DONE: kill basal class, replace by stretcheddose
+TEST DONE: Implement  pump execution routines (await.)
+TEST DONE: Harmonize Profile (settings...) in LoopContainer
+TEST DONE: Implement Metrics acces sand saving in LoopContainer
+
+Status (pump and battery age etc) vs Metrics (loop data analytics related)
+
+
+Algorithm
+Implement Accounting of glycogen in glycomodel. 
+delta = (BG(t)-bg(t-1))/ISF To
+
+Integrate into SafeLoop?
+
+
+Implement AdapationModel
+ObservedGlyco(t-3) = bg(t)-bg(t-1) + Abs(basalImpact(t-3)) + Abs(insulinImpact(t-3) + AbsCarbImpact-3
+or
+bg(t)-bg(t-1) = glyco(t-3) + Abs(basalImpact(t-3)) + Abs(bolusImpact(t-3) + CarbImpact(t-3)
+
+https://www.math.uni-magdeburg.de/~richter/SS17/am2/material/lgs.pdf
+
+
+Refocus on essential: Freefloat & BasalModel, impact adjustment and measurement.
+FreeFloat basal approach is false, don't use planned vs onboard.. Use bg prediction, use function wher curve becomes stable in X minutes.. USe that, it is more precise
+Implement Carb bolus with loop interface.
+Idea, Don't use latest BG, except in urgency, but forelast, generally after filtering.
+
+
+LATER, WHEN USE CASE: Generalize Fitter for specialized use, in specialized classes e.g. Fit Bolus.
+    PARTIALY DONE: Gener ize parametrization, to influence mutliple effect models, on one go
+    > Check fitter, and test logic on it, to see if any good.
+
+    Check speed on fitter, with new lazy approach
+    Generalize Fitter?
+
+    TEST: applyBG serializes the enumerator, how to avoid?
+    TEST: > EvaluateAt in BG form needed
+
+ToDos in execuationplanner
+
+TEST: Syntheic predictions.
+TEST: Optimize evaluateAt in model evaluator.
+TEST: BASAL Predictions (zero & delta) how they react to missed readings.
+TEST: Basal.cs, need to implement reliable isActive
+
+CHECK: need to move basal accounting, as it needs to probe if execution is necessary, or else on each iteration, accounting will be executted even for nothing
+CHECK CODE: change executioplanner, to do Accoutn, and saving before real execution, to make sure it is ok, and no data is ignored, also do reverse accounting, in case of execution error.
+DONE: Implement LoopRunner to wrap loop functionnality to minimum
+DONE: DB Save logic
+DONE: Metric save mechanism, when to save Metrics?
+DONE: Bug in slotImpact (it is always zero, due to latency logic)
+DONE: To many values stored everywhere. ISF etc, unclear, what is what. need to Search for references on thiose profile.isf etc..
+DONE: Clean Metrics
+DONE: Reset models for syncing with new features/fitter
+DONE: Kill lead parameter
+DONE: Switch probable BG to syntethic endpoint
+DONE: Build latency in again
+DONE: Metrics savings everywhere needed
+DONE: Generalize EffectModels with iterator
+DONE: Implement effectModel lazy evaluation (IEnumerator) https://brianreiter.org/2011/01/14/ienumerable-is-lazy-and-thats-cool/, to optimize fitter.
+DONE: proxypump execute, implement communication with aaps
+DONE: add timeout to pump await execution
+
+DONE: Add glycoendata to Metrics panel, for tracking.. 
+DONE: Does basalimpact curve make sense? Shouldn't it be counter added by glycogenmodel
+DONE: SimpleTrendPrediction, put in own effect class?
+
+DONE: Implement predictions in dedicated logic
+DONE: Something goes of the rails when giving cabrs, seems to be reactmodel
+DONE: Make Metrics safeguard, to qualify correctness e.g. isSafe() { isf>SAFE.minimum...}
+DONE: ZeroPrediction for basal not working anymore.. need to check
+DONE: Delta doesn't work anymore
+DONE: Make functions of insulin etc models available so we can curve fir with linear combination
+DONE: Strip Predictions to same length
+DONE: Normal, ass model doesn't know how long zero. Predictions wrong? Flat line, 0.2bolus.. Prediction, adjusts. When going back high, the prediction increases with it.. There is an anomaly. 
+DONE: ZERO SYNTHETIC PREDICTION
+DONE: Need to offset calculations by 15? or predictions, which are immediate, eventhough values are lagging.
+DONE: -1 offset problem due to effect extraction.
+DONE: Need offset reactor by 15minutes
+DONE: Refactor carbs to fit new function(model)
+DONE: Refactor DataPoints Structures
+DONE: Zero temp in Basalmodel
+DONE: Improve simpletrendprediction: other polynom fiting order, as 2 is always hyperbolic,
+DONE: Save series in Metrics not loop
+DONE: Also very small basal values, useless
+DONE: Need basal prediction line (BG prediction), or else I can't see why he doens't settle on Mean, but 120, after bg bump
+DONE: basalonboard wrong, counts like nothing happened after decision or no temp present
+DONE: basal accounting needs to deduct from basalonboard..
+DONE: Simulate fail button to virtual pump, which will fail next iteration
+DONE: Implement statusbar
+DONE: Time usage calculation for each iteration.
+DONE: Clear large histories, (logbox, logboxIndex...) others..
+DONE: Link bolus to userBolus in metrics
+DONE: Add virtual pump group box
+DONE: Add seperation line between each spaw, adding meta data on spawn line (BG=XXXX, DATE=xxx.INDEX=xxx)
+DONE: When clicking on bullets in graph, scroll to logbox position
+DONE: Colors on logbox
+DONE: Remove LEVEL from decisionmakers? It's a loop wide setting? executioner takes care of level and pace?
+DONE: Problem on how to deal with temporaries
+DONE: book basal in freefload model not in bolus
+DONE: Need Update of temporary basal in pumpstate
+DONE: Check where pumpstate is hardcoded
+DONE: Serve pump technical increments
+DONE: Align decisions on pump technical increments
+DONE: DecisionMaker, filter basal approach.
+DONE: Error during mute bg, exception in trendpredictionmodel
+DONE: Add target to metrics listview
+DONE: Bug with simple trendline
+DONE: Finish decisionmaker (Security, priorties, safety margin)
+DONE: * Advance graph even if muted?
+DONE: TrendPredictionModel, doesn't make sense in mute, it should stay stable, but shifts.
+DONE: Auto scroll down of log box
+MOSTLY: * Move all double[] to indexed
+DONE: Through series* Get BG series not from metrics, but a meta function 
+DONE: Error: When mnuting BG, model holds carbs impact, it contniues when mnute over
+DONE: * implement smoothener which takes out outliers   X=1,2,3,-5, 5
+....
