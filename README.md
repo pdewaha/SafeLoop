@@ -2,6 +2,8 @@
 
 SafeLoop is a `.NET 10` Android diabetes monitoring and closed-loop companion application with Nightscout integration, AndroidAPS messaging, local SQLite storage, and Firebase (Auth, Firestore, Cloud Messaging, and Cloud Functions) synchronization.
 
+For more information, visit [safeloop.com](https://safeloop.com).
+
 > [!CAUTION]
 > **Medical & Regulatory Disclaimer**
 >
